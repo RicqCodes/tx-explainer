@@ -15,9 +15,9 @@ const EULER = report('exploit', [
 ]);
 
 test('key statement names the biggest loser and its loss', () => {
-  assert.deepEqual(keyStatement(EULER), { label: 'Euler Finance lost', value: '$8.81M', tone: 'loss' });
-  assert.deepEqual(keyStatement(report('failed', [])), { label: 'Funds moved', value: 'None', tone: 'neutral' });
-  assert.deepEqual(keyStatement(report('swap', [mv('0xw', '-1', -282, 'A'), mv('0xw', '1', 282.36, 'B')])), { label: 'Swapped', value: '$282', tone: 'neutral' });
+  assert.deepEqual(keyStatement(EULER), { label: 'Euler Finance lost', value: '$8.81M', usd: -8806824.9, tone: 'loss' });
+  assert.deepEqual(keyStatement(report('failed', [])), { label: 'Funds moved', value: 'None', usd: null, tone: 'neutral' });
+  assert.deepEqual(keyStatement(report('swap', [mv('0xw', '-1', -282, 'A'), mv('0xw', '1', 282.36, 'B')])), { label: 'Swapped', value: '$282', usd: 282.36, tone: 'neutral' });
 });
 
 test('money split shows each gainer as a share of all gains', () => {

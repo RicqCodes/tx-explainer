@@ -59,11 +59,12 @@ export function partyRows(report: Report): { rows: PartyRow[]; unpriced: Unprice
 }
 
 const COMPACT = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
-const WHOLE = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+export const WHOLE_USD = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+export const FIGURE_COMPACT_FROM = 100_000;
 
 export function figureUsd(v: number): string {
   const abs = Math.abs(v);
-  return `$${abs >= 100_000 ? COMPACT.format(abs) : WHOLE.format(abs)}`;
+  return `$${abs >= FIGURE_COMPACT_FROM ? COMPACT.format(abs) : WHOLE_USD.format(abs)}`;
 }
 
 export function keyFigure(report: Report): string {
@@ -84,22 +85,23 @@ function shortName(r: { name: string; label: string | null }): string {
   return r.label && short.length > r.label.length ? r.label : short.charAt(0).toUpperCase() + short.slice(1);
 }
 
-export type KeyStatement = { label: string; value: string; tone: 'loss' | 'gain' | 'neutral' };
+// usd is the number behind value, so the page can count up to it; null when value is not money.
+export type KeyStatement = { label: string; value: string; usd: number | null; tone: 'loss' | 'gain' | 'neutral' };
 
 // The one figure shown large next to the headline.
 export function keyStatement(report: Report): KeyStatement {
-  if (report.category === 'failed') return { label: 'Funds moved', value: 'None', tone: 'neutral' };
+  if (report.category === 'failed') return { label: 'Funds moved', value: 'None', usd: null, tone: 'neutral' };
   const real = report.movements.filter((m) => m.label !== GAS_LABEL);
   if (report.category === 'swap') {
     const biggest = Math.max(0, ...real.filter((m) => m.usd !== null).map((m) => Math.abs(m.usd!)));
-    if (biggest > 0) return { label: 'Swapped', value: figureUsd(biggest), tone: 'neutral' };
+    if (biggest > 0) return { label: 'Swapped', value: figureUsd(biggest), usd: biggest, tone: 'neutral' };
   }
   const { rows } = partyRows(report);
   const loser = rows.find((r) => r.netUsd <= -0.5);
-  if (loser) return { label: `${shortName(loser)} lost`, value: figureUsd(loser.netUsd), tone: 'loss' };
+  if (loser) return { label: `${shortName(loser)} lost`, value: figureUsd(loser.netUsd), usd: loser.netUsd, tone: 'loss' };
   const gainer = rows.find((r) => r.netUsd >= 0.5);
-  if (gainer) return { label: `${shortName(gainer)} gained`, value: figureUsd(gainer.netUsd), tone: 'gain' };
-  return { label: 'Balance changes', value: String(real.length), tone: 'neutral' };
+  if (gainer) return { label: `${shortName(gainer)} gained`, value: figureUsd(gainer.netUsd), usd: gainer.netUsd, tone: 'gain' };
+  return { label: 'Balance changes', value: String(real.length), usd: null, tone: 'neutral' };
 }
 
 export type SplitPart = { address: string; name: string; usd: number; share: number };

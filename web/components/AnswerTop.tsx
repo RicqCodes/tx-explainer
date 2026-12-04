@@ -3,6 +3,7 @@ import type { Report } from '../../src/agent/report.ts';
 import { figureUsd, keyStatement, moneySplit } from '../lib/gainloss.ts';
 import { CategoryTag } from './ReportView.tsx';
 import { splitRole } from '../lib/parties.ts';
+import { CountUp } from './CountUp.tsx';
 
 const SPLIT_COLORS = ['#1d2330', '#c98a00', '#0f9d8a', '#7b61ff', '#d04f8a'];
 const MIN_SPLIT_SHARE_SHOWN = 0.001;
@@ -17,7 +18,7 @@ export function AnswerTop({ report, isSmall = false }: { report: Report; isSmall
       </div>
       <div className={`key tone-${key.tone}`}>
         <span className="key-label">{key.label}</span>
-        <span className="key-value">{key.value}</span>
+        <span className="key-value">{key.usd === null ? key.value : <CountUp usd={key.usd} format="figure" />}</span>
       </div>
     </div>
   );
