@@ -155,10 +155,10 @@ Open questions for the owner:
 1. Berachain in v1 or later?
 2. Daily spend cap: $5, or a different figure?
 3. Live mode for anyone, or replays only plus live behind a simple gate?
-4. VPS or Vercel?
+4. VPS or Vercel? Answered 2026-12-04: Vercel for the replay-only demo; live mode can move later.
 5. Open-source the repo? It helps the portfolio, but the prompts and eval become public.
 6. Which trace provider to sign up for, if any?
-7. Show the agent's reasoning lines in the timeline, or tool calls only?
+7. Show the agent's reasoning lines in the timeline, or tool calls only? Answered 2026-12-04: show them.
 
 ## Not verified
 

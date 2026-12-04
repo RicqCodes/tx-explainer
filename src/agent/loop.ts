@@ -17,11 +17,19 @@ export type AgentEvent =
   | { type: 'usage'; usage: Usage };
 
 export type RunOutcome = 'report' | 'text_fallback' | 'refusal' | 'limit' | 'max_tokens' | 'error';
-export type RunResult = { outcome: RunOutcome; report: Report | null; text: string; detail: string; usage: Usage; costUsd: number; events: AgentEvent[] };
+// Milliseconds since the run started; replays use it to keep the original pacing.
+export type TimedEvent = AgentEvent & { at_ms: number };
 
-export async function runAgent(backend: ModelBackend, ctx: ToolContext, hash: string, onEvent: (e: AgentEvent) => void = () => {}, limits: Limits = DEFAULT_LIMITS): Promise<RunResult> {
-  const events: AgentEvent[] = [];
-  const emit = (e: AgentEvent) => (events.push(e), onEvent(e));
+export type RunResult = { outcome: RunOutcome; report: Report | null; text: string; detail: string; usage: Usage; costUsd: number; events: TimedEvent[] };
+
+export async function runAgent(backend: ModelBackend, ctx: ToolContext, hash: string, onEvent: (e: TimedEvent) => void = () => {}, limits: Limits = DEFAULT_LIMITS): Promise<RunResult> {
+  const startedAt = Date.now();
+  const events: TimedEvent[] = [];
+  const emit = (e: AgentEvent) => {
+    const timed: TimedEvent = { ...e, at_ms: Date.now() - startedAt };
+    events.push(timed);
+    onEvent(timed);
+  };
   const session = backend.start(SYSTEM_PROMPT, userMessage(ctx.chain, hash), toolDefs());
   const deadline = Date.now() + limits.maxMs;
   let usage = ZERO_USAGE;

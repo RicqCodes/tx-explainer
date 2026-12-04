@@ -14,9 +14,10 @@ const usage = { ...ZERO_USAGE, inputTokens: 1000, outputTokens: 100 };
 const step = (s: Partial<ModelStep>): ModelStep => ({ stopReason: 'tool_use', notes: [], text: '', toolCalls: [], usage, refusalCategory: null, ...s });
 
 const REPORT = {
+  headline: 'Someone sold TRIA for USDT.',
   summary: 'Sold TRIA for USDT.',
   category: 'swap',
-  movements: [{ address: '0x8bb88a3eafd6ba0b6cce254c0c447c4cf5860afe', label: null, asset: 'USDT', token_address: '0xdac17f958d2ee523a2206206994597c13d831ec7', amount: '282.770408', usd: 282.36 }],
+  movements: [{ address: '0x8bb88a3eafd6ba0b6cce254c0c447c4cf5860afe', label: null, role: null, asset: 'USDT', token_address: '0xdac17f958d2ee523a2206206994597c13d831ec7', amount: '282.770408', usd: 282.36 }],
   suspicious: [],
   confidence: 'high',
 };
@@ -139,4 +140,14 @@ test('no tool schema uses keywords strict mode does not support', () => {
   for (const word of ['minimum', 'maximum', 'exclusiveMinimum', 'exclusiveMaximum', 'pattern', 'minLength', 'maxLength', 'format']) {
     assert.ok(!text.includes(`"${word}"`), word);
   }
+});
+
+test('every recorded event carries a non-decreasing at_ms for replay pacing', async () => {
+  const r = await runAgent(scripted([
+    step({ toolCalls: [{ id: 't1', name: 'get_transaction', input: { chain: 'ethereum', hash: CASES.swap } }] }),
+    step({ stopReason: 'end_turn', text: 'done' }),
+  ]), ctx(), CASES.swap);
+  assert.ok(r.events.length > 2);
+  const times = r.events.map((e) => e.at_ms);
+  assert.ok(times.every((t, i) => Number.isInteger(t) && t >= 0 && (i === 0 || t >= times[i - 1]!)));
 });

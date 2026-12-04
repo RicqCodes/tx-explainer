@@ -29,9 +29,9 @@ function match(m: Movement, evidence: readonly BalanceEvidence[]): Movement | nu
     const row = e.rows.find(
       (r) => r.address === address && normalizeAmount(r.amount) === amount && r.token_address === token,
     );
-    if (row) return { address, label: row.label, asset: row.asset, token_address: row.token_address, amount: m.amount, usd: row.usd };
+    if (row) return { ...m, address, label: row.label, asset: row.asset, token_address: row.token_address, usd: row.usd };
     if (e.gas_fee.payer === address && token === null && amount === normalizeAmount(`-${e.gas_fee.eth}`)) {
-      return { address, label: 'gas fee payer', asset: m.asset, token_address: null, amount: m.amount, usd: e.gas_fee.usd === null ? null : -e.gas_fee.usd };
+      return { ...m, address, label: 'gas fee payer', token_address: null, usd: e.gas_fee.usd === null ? null : -e.gas_fee.usd };
     }
   }
   return null;

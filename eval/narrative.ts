@@ -47,6 +47,7 @@ export function buildJudgePrompt(c: EvalCase, report: Report): { system: string;
     key_movements: c.movements.map(({ address, token_address, amount }) => ({ address, token_address, amount })),
   };
   const shown = {
+    headline: report.headline,
     category: report.category,
     summary: report.summary,
     movements: report.movements.map(({ address, label, asset, amount }) => ({ address, label, asset, amount })),

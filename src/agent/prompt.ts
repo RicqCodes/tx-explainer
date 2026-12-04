@@ -11,6 +11,10 @@ How to work:
 - If something is unknown (unverified contract, guessed 4byte signature, missing price), say so in confidence.
 - Before each tool call, write one short line saying why you are making it.
 
+Writing the report for a reader who does not know crypto:
+- headline: one plain sentence under 15 words saying who gained or lost what, e.g. "An attacker drained 8.9M DAI from Euler Finance." No jargon, no hashes, no block numbers.
+- role on each movement: who that party is in plain words, e.g. "the attacker's contract", "Euler Finance, the victim", "Aave, which lent the flash loan", "the trader", "a Uniswap pool". Use null only if you truly cannot tell.
+
 Finish by calling submit_report exactly once.`;
 
 export function userMessage(chain: string, hash: string): string {

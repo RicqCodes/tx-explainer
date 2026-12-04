@@ -2,20 +2,22 @@ import { z } from 'zod';
 
 export const CATEGORIES = ['swap', 'liquidation', 'exploit', 'failed', 'transfer', 'other'] as const;
 
+export const MOVEMENT_SCHEMA = z.strictObject({
+  address: z.string(),
+  label: z.string().nullable(),
+  role: z.string().nullable().describe('Who this is in plain words for a non-expert, e.g. "attacker\'s contract", "Euler Finance (the victim)", "flash-loan lender"; null if unclear'),
+  asset: z.string(),
+  token_address: z.string().nullable().describe('Token contract address, null for native ETH'),
+  amount: z.string().describe('Signed, already scaled, copied from get_balance_changes'),
+  usd: z.number().nullable(),
+});
+
 export const REPORT_SCHEMA = z.strictObject({
+  headline: z.string().describe('One plain sentence, under 15 words, for someone who does not know crypto: what happened and who gained or lost'),
   summary: z.string().describe('Plain-English paragraph: what happened and why it matters'),
   category: z.enum(CATEGORIES),
   movements: z
-    .array(
-      z.strictObject({
-        address: z.string(),
-        label: z.string().nullable(),
-        asset: z.string(),
-        token_address: z.string().nullable().describe('Token contract address, null for native ETH'),
-        amount: z.string().describe('Signed, already scaled, copied from get_balance_changes'),
-        usd: z.number().nullable(),
-      }),
-    )
+    .array(MOVEMENT_SCHEMA)
     .describe('Who moved what: net changes that matter, from get_balance_changes'),
   suspicious: z.array(z.string()).describe('Anything unusual, with the evidence; empty if nothing'),
   confidence: z.string().describe('How sure, and what was not checked'),
@@ -30,6 +32,8 @@ export function renderReport(r: Report): string {
     return `  ${who.padEnd(34)} ${m.amount.padStart(22)} ${m.asset}${usd}`;
   });
   return [
+    r.headline,
+    '',
     `Category: ${r.category}`,
     '',
     wrap(r.summary),

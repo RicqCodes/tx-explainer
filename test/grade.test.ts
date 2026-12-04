@@ -15,9 +15,10 @@ const CASE: EvalCase = {
   movements: [{ address: '0xaa', token_address: '0xt1', amount: '-100', tolerancePct: 1 }],
 };
 const REPORT: Report = {
+  headline: 'Someone sold TRIA for USDT.',
   summary: 'Sold TRIA for USDT.',
   category: 'swap',
-  movements: [{ address: '0xaa', label: null, asset: 'TRIA', token_address: '0xt1', amount: '-100.5', usd: null }],
+  movements: [{ address: '0xaa', label: null, role: null, asset: 'TRIA', token_address: '0xt1', amount: '-100.5', usd: null }],
   suspicious: [],
   confidence: 'high',
 };
