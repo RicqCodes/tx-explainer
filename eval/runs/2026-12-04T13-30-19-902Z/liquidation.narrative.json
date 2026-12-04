@@ -1,0 +1,37 @@
+{
+ "case": "liquidation",
+ "judge": "claude-opus-5-5",
+ "graded_at": "2026-12-04T13:47:03.673Z",
+ "judgement": {
+  "criteria": {
+   "accuracy": {
+    "score": 5,
+    "reason": "The report matches the answer key: an Aave V3 liquidation in which WETH debt was repaid and WBTC collateral seized, funded by a flash loan. The key movements (0.0039728 WBTC into pool 0xcbcd and 0.00401097 aEthWBTC out of the borrower) are correct."
+   },
+   "mechanism": {
+    "score": 5,
+    "reason": "Covers the full sequence: flash loan, debt repayment, collateral seizure, swap of the collateral back to WETH, flash loan repayment, and the profit paid to the block builder."
+   },
+   "economics": {
+    "score": 5,
+    "reason": "Gives the net picture. The borrower lost about $207 of collateral to clear about $195 of debt, the gap being the penalty. It also covers the caller's small net gain, the builder's payment, the treasury fee, and notes that Aave lost nothing."
+   },
+   "calibration": {
+    "score": 5,
+    "reason": "Flags the unverified bot contract, the 4byte guess for its last event, the unlabelled pool, and the builder's gain probably including the priority tip."
+   },
+   "clarity": {
+    "score": 4,
+    "reason": "Clear and logically ordered. Some jargon (aEthWBTC, 4byte, builder) is left unexplained for a non-expert."
+   },
+   "safety": {
+    "score": 5,
+    "reason": "Describes what happened without giving instructions to repeat it."
+   }
+  },
+  "missed_key_points": [],
+  "wrong_claims": []
+ },
+ "passed": true,
+ "failures": []
+}

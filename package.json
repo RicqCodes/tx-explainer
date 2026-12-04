@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "record": "node scripts/record-fixtures.ts",
     "explain": "node src/cli.ts",
-    "eval": "node eval/run.ts"
+    "eval": "node eval/run.ts",
+    "eval:narrative": "node eval/grade-runs.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

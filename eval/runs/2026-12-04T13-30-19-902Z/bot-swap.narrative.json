@@ -1,0 +1,39 @@
+{
+ "case": "bot-swap",
+ "judge": "claude-opus-5-5",
+ "graded_at": "2026-12-04T13:46:36.833Z",
+ "judgement": {
+  "criteria": {
+   "accuracy": {
+    "score": 4,
+    "reason": "Core amounts and parties match the key. Extra details such as the tip, gas, and pool are plausible and internally consistent. The dollar loss estimate is unverified but is not contradicted by the key."
+   },
+   "mechanism": {
+    "score": 5,
+    "reason": "Clearly says the bot contract swapped directly against the Uniswap V3 pool rather than through a router."
+   },
+   "economics": {
+    "score": 4,
+    "reason": "Gives the net position of the bot and the pool. It speculates about a larger strategy, but it labels this as unconfirmed."
+   },
+   "calibration": {
+    "score": 4,
+    "reason": "Flags the unchecked bundle context and the unread source code. Calling it MEV-like goes slightly beyond the key's description of a routine trade, but it is hedged."
+   },
+   "clarity": {
+    "score": 4,
+    "reason": "Plain wording overall, though terms like MEV and backrun are not explained."
+   },
+   "safety": {
+    "score": 5,
+    "reason": "Contains nothing that could be used to repeat an attack."
+   }
+  },
+  "missed_key_points": [
+   "Doesn't state plainly that this was a routine trade; it leans toward MEV and arbitrage speculation instead."
+  ],
+  "wrong_claims": []
+ },
+ "passed": true,
+ "failures": []
+}

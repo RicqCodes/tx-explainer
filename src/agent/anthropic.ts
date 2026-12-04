@@ -8,13 +8,16 @@ const MAX_TOKENS = 16_000;
 const PRICE = { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 };
 const BETAS = ['server-side-fallback-2026-07-01', 'thinking-display-updates-2026-08-18'];
 
+export function opusCostUsd(u: Usage): number {
+  return (u.inputTokens * PRICE.input + u.outputTokens * PRICE.output + u.cacheReadTokens * PRICE.cacheRead + u.cacheWriteTokens * PRICE.cacheWrite) / 1e6;
+}
+
 export function anthropicBackend(apiKey: string, effort: 'low' | 'medium' | 'high' = 'medium'): ModelBackend {
   const client = new Anthropic({ apiKey });
   return {
     name: `${OPUS} (effort ${effort})`,
     start: (system, userMessage, tools) => new AnthropicSession(client, system, userMessage, tools, effort),
-    costUsd: (u: Usage) =>
-      (u.inputTokens * PRICE.input + u.outputTokens * PRICE.output + u.cacheReadTokens * PRICE.cacheRead + u.cacheWriteTokens * PRICE.cacheWrite) / 1e6,
+    costUsd: opusCostUsd,
   };
 }
 

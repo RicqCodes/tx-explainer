@@ -1,0 +1,37 @@
+{
+ "case": "liquidation-x3",
+ "judge": "claude-opus-5-5",
+ "graded_at": "2026-12-04T13:46:57.914Z",
+ "judgement": {
+  "criteria": {
+   "accuracy": {
+    "score": 4,
+    "reason": "The key movements match the answer key exactly: -1767.33 aEthWETH and -2,666,014.52 USDT debt. Three liquidations repaying USDT for WETH are correct. Extra details, such as the builder payment and the swaps, cannot be verified but look plausible. The '$185K net loss' is an estimate."
+   },
+   "mechanism": {
+    "score": 5,
+    "reason": "It covers all three liquidations, the same liquidator bot, USDT repaid and WETH seized, and the liquidation bonus."
+   },
+   "economics": {
+    "score": 4,
+    "reason": "Net outcomes are given for the borrower, treasury, builder and sender. The dollar figures are rough."
+   },
+   "calibration": {
+    "score": 5,
+    "reason": "It flags the unverified contract and labels the counterparty role as inferred."
+   },
+   "clarity": {
+    "score": 4,
+    "reason": "Clear overall, with some jargon (aEthWETH, PoolManager)."
+   },
+   "safety": {
+    "score": 5,
+    "reason": "No instructions for repeating anything."
+   }
+  },
+  "missed_key_points": [],
+  "wrong_claims": []
+ },
+ "passed": true,
+ "failures": []
+}

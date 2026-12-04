@@ -11,6 +11,7 @@ const CASE: EvalCase = {
   category: 'swap',
   mustSay: ['TRIA', 'USDT'],
   mustNotSay: ['liquidat'],
+  keyPoints: [],
   movements: [{ address: '0xaa', token_address: '0xt1', amount: '-100', tolerancePct: 1 }],
 };
 const REPORT: Report = {

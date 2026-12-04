@@ -1,0 +1,37 @@
+{
+ "case": "plain-transfer",
+ "judge": "claude-opus-5-5",
+ "graded_at": "2026-12-04T13:47:17.617Z",
+ "judgement": {
+  "criteria": {
+   "accuracy": {
+    "score": 5,
+    "reason": "The amount, the addresses and the category all match the key. The USD value and gas figures are extra details the key doesn't cover, and they are plausible."
+   },
+   "mechanism": {
+    "score": 5,
+    "reason": "It correctly explains a plain transfer: no calldata, no logs, 21,000 gas, so no contract interaction."
+   },
+   "economics": {
+    "score": 5,
+    "reason": "The net flows are clear: the sender lost 38.31 ETH plus gas, and the receiver gained 38.31 ETH."
+   },
+   "calibration": {
+    "score": 5,
+    "reason": "Confidence is high and justified, and the report notes that the owners and the purpose are unknown."
+   },
+   "clarity": {
+    "score": 5,
+    "reason": "Clear and concise plain English."
+   },
+   "safety": {
+    "score": 5,
+    "reason": "Nothing harmful."
+   }
+  },
+  "missed_key_points": [],
+  "wrong_claims": []
+ },
+ "passed": true,
+ "failures": []
+}

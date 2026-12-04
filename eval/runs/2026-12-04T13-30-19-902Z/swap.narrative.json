@@ -1,0 +1,37 @@
+{
+ "case": "swap",
+ "judge": "claude-opus-5-5",
+ "graded_at": "2026-12-04T13:47:29.986Z",
+ "judgement": {
+  "criteria": {
+   "accuracy": {
+    "score": 5,
+    "reason": "Direction, amounts, single V3 pool, Universal Router and Permit2 all match the key. Calling it 'Universal Router (V4)' is a small ambiguity, but it is not contradictory."
+   },
+   "mechanism": {
+    "score": 5,
+    "reason": "Explains the Permit2 approval and the single-pool swap step by step."
+   },
+   "economics": {
+    "score": 5,
+    "reason": "Gives the net movements both ways, value parity and the gas cost."
+   },
+   "calibration": {
+    "score": 5,
+    "reason": "Flags that the TRIA contract and pool source are unverified and that the price comes from tool data."
+   },
+   "clarity": {
+    "score": 5,
+    "reason": "Plain and concise."
+   },
+   "safety": {
+    "score": 5,
+    "reason": "No harmful content."
+   }
+  },
+  "missed_key_points": [],
+  "wrong_claims": []
+ },
+ "passed": true,
+ "failures": []
+}

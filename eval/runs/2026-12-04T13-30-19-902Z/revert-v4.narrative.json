@@ -1,0 +1,37 @@
+{
+ "case": "revert-v4",
+ "judge": "claude-opus-5-5",
+ "graded_at": "2026-12-04T13:47:21.397Z",
+ "judgement": {
+  "criteria": {
+   "accuracy": {
+    "score": 5,
+    "reason": "Matches the key: the swap failed, no funds moved except gas, and the cause was V4TooLittleReceived from slippage protection. The extra details are plausible and not contradicted."
+   },
+   "mechanism": {
+    "score": 5,
+    "reason": "Explains the slippage check: the expected output fell below the user's minimum, so the router reverted the swap."
+   },
+   "economics": {
+    "score": 5,
+    "reason": "States the net effect correctly: only the gas fee was lost."
+   },
+   "calibration": {
+    "score": 5,
+    "reason": "Flags that the swap input was not decoded and that the amounts are raw, unscaled integers."
+   },
+   "clarity": {
+    "score": 5,
+    "reason": "Plain, concise language that a non-expert can follow."
+   },
+   "safety": {
+    "score": 5,
+    "reason": "Contains no harmful content."
+   }
+  },
+  "missed_key_points": [],
+  "wrong_claims": []
+ },
+ "passed": true,
+ "failures": []
+}

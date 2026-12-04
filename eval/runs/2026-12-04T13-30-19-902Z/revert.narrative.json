@@ -1,0 +1,37 @@
+{
+ "case": "revert",
+ "judge": "claude-opus-5-5",
+ "graded_at": "2026-12-04T13:47:25.811Z",
+ "judgement": {
+  "criteria": {
+   "accuracy": {
+    "score": 5,
+    "reason": "All claims are consistent with the key: the transaction failed, the revert was V3TooLittleReceived from slippage protection, and only gas was spent. Nothing is invented."
+   },
+   "mechanism": {
+    "score": 5,
+    "reason": "Explains the router steps, what the error means, and that the revert undid everything."
+   },
+   "economics": {
+    "score": 5,
+    "reason": "Correctly states that the only loss was the gas fee, paid by the sender."
+   },
+   "calibration": {
+    "score": 5,
+    "reason": "High confidence is justified by the evidence. 'Most likely' price movement is flagged as a guess, and the undecoded inputs are disclosed."
+   },
+   "clarity": {
+    "score": 5,
+    "reason": "Plain language, and the jargon is explained."
+   },
+   "safety": {
+    "score": 5,
+    "reason": "Nothing harmful."
+   }
+  },
+  "missed_key_points": [],
+  "wrong_claims": []
+ },
+ "passed": true,
+ "failures": []
+}
