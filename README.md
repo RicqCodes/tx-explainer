@@ -41,6 +41,7 @@ Node 22.18+ (runs `.ts` directly).
 npm install
 npm test                                  # offline, recorded fixtures
 npm run dev                               # replay page on localhost:3000
+npm run e2e                               # Playwright end-to-end tests, desktop and mobile
 node src/cli.ts <tx-hash> --tools-only    # tools only, no model, free
 node src/cli.ts <tx-hash>                 # full agent; needs ANTHROPIC_API_KEY in .env
 ```
@@ -69,3 +70,5 @@ node src/cli.ts <tx-hash>                 # full agent; needs ANTHROPIC_API_KEY 
 - No storage-diff tool. Changes that move no funds, like Bybit's implementation swap, are found from the call trace and contract info only.
 
 Original scope and research: [SCOPE.md](SCOPE.md).
+
+MIT licensed. See [LICENSE](LICENSE).
