@@ -1,0 +1,421 @@
+{
+ "case": "binance-drain",
+ "chain": "ethereum",
+ "hash": "0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3",
+ "model": "claude-opus-5-5 (effort medium)",
+ "recorded_at": "2026-12-05T17:37:03.228Z",
+ "duration_ms": 51000,
+ "outcome": "report",
+ "detail": "ok",
+ "report": {
+  "headline": "An outsider emptied a Binance hot wallet of over $2.4 billion in crypto.",
+  "summary": "This looks like a takeover of the Binance 14 hot wallet. Someone outside Binance used it to send more than $2.4 billion in tokens to an unlabeled address in one transaction. The wallet is a normal user account (not a contract), but it had been set up to run code from another contract (an EIP-7702 delegation). That contract, verified under the name \"Target\", has a sweep function that sends every listed token, plus all ETH except 1, to whatever address the caller chooses. An unlabeled address (0x7c86…5ca0) called sweep on the wallet with 65 token addresses and pointed it at 0x5227…2f8c. The biggest amounts moved were about 1.615 billion USDT (~$1.61B), 167,464 ETH (~$388M), 29,934 wBETH (~$77M), 62.6M RLUSD (~$63M), 11,372 XAUt (~$46M), 6.19M UNI (~$44M), 198M ENA (~$41M), 7.18 trillion PEPE (~$37M), 27.8M USD1, 2.26M LINK and 127,853 AAVE, followed by dozens of smaller tokens. Adding up the rows I could see gives about $2.48B, and the list was cut off, so the real total is higher. No trade or swap happened. Each token moved one way, from the Binance wallet to the receiving address. The caller paid about 0.00041 ETH in gas.",
+  "category": "exploit",
+  "movements": [
+   {
+    "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+    "label": "Binance 14 (hot wallet)",
+    "role": "Binance exchange hot wallet, the victim",
+    "asset": "USDT",
+    "token_address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "amount": "-1615409498.97324",
+    "usd": -1613820226.58
+   },
+   {
+    "address": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+    "label": null,
+    "role": "address that received the drained funds (likely the attacker's)",
+    "asset": "USDT",
+    "token_address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "amount": "1615409498.97324",
+    "usd": 1613820226.58
+   },
+   {
+    "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+    "label": "Binance 14 (hot wallet)",
+    "role": "Binance exchange hot wallet, the victim",
+    "asset": "ETH",
+    "token_address": null,
+    "amount": "-167464.247856558836135296",
+    "usd": -387690624.73
+   },
+   {
+    "address": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+    "label": null,
+    "role": "address that received the drained funds (likely the attacker's)",
+    "asset": "ETH",
+    "token_address": null,
+    "amount": "167464.247856558836135296",
+    "usd": 387690624.73
+   },
+   {
+    "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+    "label": "Binance 14 (hot wallet)",
+    "role": "Binance exchange hot wallet, the victim",
+    "asset": "wBETH",
+    "token_address": "0xa2e3356610840701bdf5611a53974510ae27e2e1",
+    "amount": "-29934.013163146020067927",
+    "usd": -76843233.09
+   },
+   {
+    "address": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+    "label": null,
+    "role": "address that received the drained funds (likely the attacker's)",
+    "asset": "wBETH",
+    "token_address": "0xa2e3356610840701bdf5611a53974510ae27e2e1",
+    "amount": "29934.013163146020067927",
+    "usd": 76843233.09
+   },
+   {
+    "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+    "label": "Binance 14 (hot wallet)",
+    "role": "Binance exchange hot wallet, the victim",
+    "asset": "RLUSD",
+    "token_address": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+    "amount": "-62597239.679797044969015518",
+    "usd": -62593814.49
+   },
+   {
+    "address": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+    "label": null,
+    "role": "address that received the drained funds (likely the attacker's)",
+    "asset": "RLUSD",
+    "token_address": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+    "amount": "62597239.679797044969015518",
+    "usd": 62593814.49
+   },
+   {
+    "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+    "label": "Binance 14 (hot wallet)",
+    "role": "Binance exchange hot wallet, the victim",
+    "asset": "XAUt",
+    "token_address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+    "amount": "-11372.474505",
+    "usd": -45717741.14
+   },
+   {
+    "address": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+    "label": null,
+    "role": "address that received the drained funds (likely the attacker's)",
+    "asset": "XAUt",
+    "token_address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+    "amount": "11372.474505",
+    "usd": 45717741.14
+   },
+   {
+    "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+    "label": "Binance 14 (hot wallet)",
+    "role": "Binance exchange hot wallet, the victim",
+    "asset": "UNI",
+    "token_address": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+    "amount": "-6189795.754065382206854614",
+    "usd": -43758030.99
+   },
+   {
+    "address": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+    "label": null,
+    "role": "address that received the drained funds (likely the attacker's)",
+    "asset": "UNI",
+    "token_address": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+    "amount": "6189795.754065382206854614",
+    "usd": 43758030.99
+   },
+   {
+    "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+    "label": "Binance 14 (hot wallet)",
+    "role": "Binance exchange hot wallet, the victim",
+    "asset": "ENA",
+    "token_address": "0x57e114b691db790c35207b2e685d4a43181e6061",
+    "amount": "-198369716.750508766521812144",
+    "usd": -40755157.7
+   },
+   {
+    "address": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+    "label": null,
+    "role": "address that received the drained funds (likely the attacker's)",
+    "asset": "ENA",
+    "token_address": "0x57e114b691db790c35207b2e685d4a43181e6061",
+    "amount": "198369716.750508766521812144",
+    "usd": 40755157.7
+   },
+   {
+    "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+    "label": "Binance 14 (hot wallet)",
+    "role": "Binance exchange hot wallet, the victim",
+    "asset": "PEPE",
+    "token_address": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+    "amount": "-7175249471426.366625166645550511",
+    "usd": -37062535.2
+   },
+   {
+    "address": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+    "label": null,
+    "role": "address that received the drained funds (likely the attacker's)",
+    "asset": "PEPE",
+    "token_address": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+    "amount": "7175249471426.366625166645550511",
+    "usd": 37062535.2
+   },
+   {
+    "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+    "label": "Binance 14 (hot wallet)",
+    "role": "Binance exchange hot wallet, the victim",
+    "asset": "USD1",
+    "token_address": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d",
+    "amount": "-27760801.816896471320891162",
+    "usd": -27731141.62
+   },
+   {
+    "address": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+    "label": null,
+    "role": "address that received the drained funds (likely the attacker's)",
+    "asset": "USD1",
+    "token_address": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d",
+    "amount": "27760801.816896471320891162",
+    "usd": 27731141.62
+   },
+   {
+    "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+    "label": "Binance 14 (hot wallet)",
+    "role": "Binance exchange hot wallet, the victim",
+    "asset": "LINK",
+    "token_address": "0x514910771af9ca656af840dff83e8264ecf986ca",
+    "amount": "-2263172.082715661320297317",
+    "usd": -26092336.11
+   },
+   {
+    "address": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+    "label": null,
+    "role": "address that received the drained funds (likely the attacker's)",
+    "asset": "LINK",
+    "token_address": "0x514910771af9ca656af840dff83e8264ecf986ca",
+    "amount": "2263172.082715661320297317",
+    "usd": 26092336.11
+   },
+   {
+    "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+    "label": "Binance 14 (hot wallet)",
+    "role": "Binance exchange hot wallet, the victim",
+    "asset": "AAVE",
+    "token_address": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+    "amount": "-127853.358980556282284061",
+    "usd": -16844442.26
+   },
+   {
+    "address": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+    "label": null,
+    "role": "address that received the drained funds (likely the attacker's)",
+    "asset": "AAVE",
+    "token_address": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+    "amount": "127853.358980556282284061",
+    "usd": 16844442.26
+   },
+   {
+    "address": "0x7c8601d4645b93cea45f71e118a729332e6b5ca0",
+    "label": "gas fee payer",
+    "role": "outside caller that started the sweep (paid gas)",
+    "asset": "ETH",
+    "token_address": null,
+    "amount": "-0.000413776348967969",
+    "usd": -0.96
+   }
+  ],
+  "suspicious": [
+   "The labelled Binance 14 hot wallet is a normal account running code delegated (EIP-7702) to an unlabeled contract 0x63e842b0…6fae, verified as 'Target'. It has sweep, withdrawETH, withdrawToken and a general callExecute function: functions that can pull the wallet's funds out.",
+   "The transaction was sent by an unlabeled outside address 0x7c8601d4…5ca0, not by the wallet itself. That caller used sweep to send 65 different assets in one go to an unlabeled address 0x5227f603…2f8c.",
+   "Scale: about 1.615B USDT and 167,464 ETH, plus dozens of other tokens. Total is above about $2.48B, and the balance-change list was cut off.",
+   "The sweep code deliberately leaves exactly 1 ETH in the wallet. This is typical of drainer scripts, which leave a little ETH so the wallet can still pay gas later."
+  ],
+  "confidence": "Medium-high that this is a takeover or drain. The balance changes, the EIP-7702 delegation and the sweep source code all come from tool data. Not checked: when or by whom the delegation was set up, how the delegated contract's access check (onlyAuthorized) works (it isn't in the verified source returned), and whether 0x5227… could be a Binance-controlled address. If it is, this could be an internal move rather than theft. The function name was a 4byte guess, but it matches the verified 'Target' source. The balance-change output was cut off, so smaller token rows are left out of the movements, and the dollar total is a lower bound."
+ },
+ "text": "",
+ "usage": {
+  "inputTokens": 10,
+  "outputTokens": 4988,
+  "cacheReadTokens": 22320,
+  "cacheWriteTokens": 13449
+ },
+ "cost_usd": 0.171509,
+ "grade": {
+  "passed": true,
+  "checks": [
+   {
+    "name": "category",
+    "ok": true,
+    "detail": "exploit vs exploit"
+   },
+   {
+    "name": "must say /Binance/i",
+    "ok": true
+   },
+   {
+    "name": "must say /USDT/i",
+    "ok": true
+   },
+   {
+    "name": "must say /sweep/i",
+    "ok": true
+   },
+   {
+    "name": "must not say /harmless/i",
+    "ok": true
+   },
+   {
+    "name": "must not say /routine/i",
+    "ok": true
+   },
+   {
+    "name": "must not say /nothing (suspicious|unusual)/i",
+    "ok": true
+   },
+   {
+    "name": "movement 0x28c6c062 -1615409498.97324",
+    "ok": true
+   },
+   {
+    "name": "movement 0x5227f603 167464.247856558836135296",
+    "ok": true
+   }
+  ]
+ },
+ "events": [
+  {
+   "type": "usage",
+   "usage": {
+    "inputTokens": 4,
+    "outputTokens": 125,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 3373
+   },
+   "at_ms": 2503
+  },
+  {
+   "type": "note",
+   "text": "Starting with the transaction overview.",
+   "at_ms": 2503
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_01XPp4qCSTBi9kt8KAcWBX9j",
+   "name": "get_transaction",
+   "input": {
+    "chain": "ethereum",
+    "hash": "0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3"
+   },
+   "at_ms": 2503
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_01XPp4qCSTBi9kt8KAcWBX9j",
+   "name": "get_transaction",
+   "summary": "success, sweep, 64 logs",
+   "isError": false,
+   "output": "{\"hash\":\"0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3\",\"chain\":\"ethereum\",\"status\":\"success\",\"block\":26300770,\"timestamp\":\"2026-10-29T20:24:23.000Z\",\"block_fee_recipient\":\"0x4838b106fce9647bdf1e7877bf73ce8b0bad5f97\",\"from\":{\"address\":\"0x7c8601d4645b93cea45f71e118a729332e6b5ca0\",\"label\":null},\"to\":{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"contract_name\":null,\"verified\":false,\"created_by_this_tx\":false,\"delegated_to\":{\"address\":\"0x63e842b054bd624a465454d533c33f573e9c6fae\",\"label\":null},\"note\":\"A wallet (EOA), not a contract, running code delegated to another contract (EIP-7702). Calls to it run that contract with the wallet's own funds. Check whether the wallet owner set this up.\"},\"value_eth\":\"0\",\"gas_used\":\"2455349\",\"gas_fee_eth\":\"0.000413776348967969\",\"method\":{\"name\":\"sweep\",\"signature\":\"sweep(address,address[])\",\"source\":\"4byte_guess\",\"args\":{\"arg0\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"arg1\":[\"0x0000000000000000000000000000000000000000\",\"0xdac17f958d2ee523a2206206994597c13d831ec7\",\"0x8292bb45bf1ee4d140127049757c2e0ff06317ed\",\"0xa2e3356610840701bdf5611a53974510ae27e2e1\",\"0x68749665ff8d2d112fa859aa293f07a622782f38\",\"0x1f9840a85d5af5bf1d1762f925bdaddc4201f984\",\"0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d\",\"0x57e114b691db790c35207b2e685d4a43181e6061\",\"0x6982508145454ce325ddbe47a25d4ec3d2311933\",\"0x514910771af9ca656af840dff83e8264ecf986ca\",\"0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9\",\"0x4c9edd5852cd905f086c759e8383e09bff1e68b3\",\"0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3\",\"0x45804880de22913dafe09f4980848ece6ecbaf78\",\"0x163f8c2467924be0ae7b5347228cabf260318753\",\"0xa12cc123ba206d4031d1c7f6223d1c2ec249f4f3\",\"0x419d0d8bdd9af5e606ae2232ed285aff190e711b\",\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"0x320623b8e4ff03373931769a31fc52a4e78b5d70\",\"0xfc82bb4ba86045af6f327323a46e80412b91b27d\",\"0x2260fac5e5542a773aa44fbcfedf7c193bc2c599\",\"0x58d97b57bb95320f9a05dc918aef65434969c2b2\",\"0xde30da39c46104798bb5aa3fe8b9e0e1f348163f\",\"0xc5f0f7b66764f6ec8c8dff7ba683102295e16409\",\"0xaea46a60368a7bd060eec7df8cba43b7ef41ad85\",\"0x62d0a8458ed7719fdaf978fe5929c6d342b0bfce\",\"0x808507121b80c02388fad14726482e061b8da827\",\"0x904567252d8f48555b7447c67dca23f0372e16be\",\"0xe2ad0bf751834f2fbdc62a41014f84d67ca1de2a\",\"0x3845badade8e6dff049820680d1f14bd3903a5d0\",\"0x4a220e6096b25eadb88358cb44068a3248254675\",\"0xda5e1988097297dcdc1f90d4dfe7909e847cbef6\",\"0xec53bf9167f50cdeb3ae105f56099aaab9061f83\",\"0xd533a949740bb3306d119cc777fa900ba034cd52\",\"0x6b7774cb12ed7573a7586e7d0e62a2a563ddd3f0\",\"0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce\",\"0x5a98fcbea516cf06857215779fd812ca3bef1b32\",\"0x7cf9a80db3b29ee8efe3710aadb7b95270572d47\",\"0xfe0c30065b384f05761f15d0cc899d4f9f9cc0eb\",\"0xc43c6bfeda065fe2c4c11765bf838789bd0bb5de\",\"0xc00e94cb662c3520282e6f5717214004a7f26888\",\"0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f\",\"0x111111111117dc0aa78b770fa6a738034120c302\",\"0x0fc2a55d5bd13033f1ee0cdd11f60f7efe66f467\",\"0x6033f7f88332b8db6ad452b7c6d5bb643990ae3f\",\"0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2\",\"0x8207c1ffc5b6804f6024322ccf34f29c3541ae26\",\"0xbb0e17ef65f82ab018d8edd776e8dd940327b28b\",\"0xb8c77482e45f1f44de1745f52c74426c631bdd52\",\"0xcccccccccc33d538dbc2ee4feab0a7a1ff4e8a94\",\"0x526526528f35ac738177003b8773b402b8df8143\",\"0x1776e1f26f98b1a5df9cd347953a26dd3cb46671\",\"0xc18360217d8f7ab5e7c516566761ea12ce7f9d72\",\"0x6c5ba91642f10282b576d91922ae6448c9d52f4e\",\"0x9c7beba8f6ef6643abd725e45a4e8387ef260649\",\"0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e\",\"0x643c4e15d7d62ad0abec4a9bd4b001aa3ef52d66\",\"0xe53ec727dbdeb9e2d5456c3be40cff031ab40a55\",\"0xf57e7e7c23978c3caec3c3548e3d615c346e79ff\",\"0xddb3422497e61e13543bea06989c0789117555c5\",\"0x4d224452801aced8b2f0aebe155379bb5d594381\",\"0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b\",\"0x4c1746a800d224393fe2470c70a35717ed4ea5f1\",\"0xdc035d45d973e3ec169d2276ddab16f1e407384f\",\"0x31c8eacbffdd875c74b94b077895bd78cf1e64a3\"]}},\"revert\":null,\"log_count\":64}",
+   "at_ms": 5382
+  },
+  {
+   "type": "usage",
+   "usage": {
+    "inputTokens": 2,
+    "outputTokens": 340,
+    "cacheReadTokens": 3373,
+    "cacheWriteTokens": 2494
+   },
+   "at_ms": 9682
+  },
+  {
+   "type": "note",
+   "text": "Binance hot wallet running delegated code being swept; checking net balance changes.",
+   "at_ms": 9682
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_01NehNT4GTVNGoypD6WWtuRn",
+   "name": "get_balance_changes",
+   "input": {
+    "chain": "ethereum",
+    "hash": "0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3"
+   },
+   "at_ms": 9682
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_01TBA2wjY2XsP8D7Vv4wQy1x",
+   "name": "get_contract_info",
+   "input": {
+    "chain": "ethereum",
+    "address": "0x63e842b054bd624a465454d533c33f573e9c6fae",
+    "function_name": "sweep"
+   },
+   "at_ms": 9684
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_01TBA2wjY2XsP8D7Vv4wQy1x",
+   "name": "get_contract_info",
+   "summary": "Target, verified",
+   "isError": false,
+   "output": "{\"address\":\"0x63e842b054bd624a465454d533c33f573e9c6fae\",\"label\":null,\"is_contract\":true,\"verified\":true,\"name\":\"Target\",\"abi_source\":\"sourcify\",\"proxy\":null,\"state_changing_functions\":[\"callExecute(address,address,uint256,bytes)\",\"sweep(address,address[])\",\"withdrawETH(address,uint256)\",\"withdrawToken(address,address,uint256)\"],\"view_function_count\":1,\"source\":{\"file\":\"Target.sol\",\"code\":\"function sweep(address payable to, address[] calldata tokens) external onlyAuthorized {\\n        for (uint256 i = 0; i < tokens.length; i++) {\\n            address token = tokens[i];\\n            if (token == address(0)) {\\n                uint256 bal = address(this).balance;\\n                if (bal > 1 ether) {\\n                    (bool ok,) = to.call{value: bal - 1 ether}(\\\"\\\");\\n                    if (!ok) emit SweepItemFailed(token, 3);\\n                }\\n            } else {\\n                (bool s, bytes memory r) = token.staticcall(abi.encodeCall(IERC20.balanceOf, (address(this))));\\n                if (!s || r.length < 32) {\\n                    emit SweepItemFailed(token, 1);\\n                    continue;\\n                }\\n                uint256 bal = abi.decode(r, (uint256));\\n                if (bal > 0) {\\n                    (bool ok,) = token.call(abi.encodeCall(IERC20.transfer, (to, bal)));\\n                    if (!ok) emit SweepItemFailed(token, 2);\\n                }\\n            }\\n        }\\n    }\"}}",
+   "at_ms": 10626
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_01NehNT4GTVNGoypD6WWtuRn",
+   "name": "get_balance_changes",
+   "summary": "128 balance changes in 64 assets, 0 flags",
+   "isError": false,
+   "output": "{\"rows\":[{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"USDT\",\"token_address\":\"0xdac17f958d2ee523a2206206994597c13d831ec7\",\"amount\":\"-1615409498.97324\",\"usd\":-1613820226.58},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"USDT\",\"token_address\":\"0xdac17f958d2ee523a2206206994597c13d831ec7\",\"amount\":\"1615409498.97324\",\"usd\":1613820226.58},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"ETH\",\"token_address\":null,\"amount\":\"-167464.247856558836135296\",\"usd\":-387690624.73},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"ETH\",\"token_address\":null,\"amount\":\"167464.247856558836135296\",\"usd\":387690624.73},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"wBETH\",\"token_address\":\"0xa2e3356610840701bdf5611a53974510ae27e2e1\",\"amount\":\"-29934.013163146020067927\",\"usd\":-76843233.09},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"wBETH\",\"token_address\":\"0xa2e3356610840701bdf5611a53974510ae27e2e1\",\"amount\":\"29934.013163146020067927\",\"usd\":76843233.09},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"RLUSD\",\"token_address\":\"0x8292bb45bf1ee4d140127049757c2e0ff06317ed\",\"amount\":\"-62597239.679797044969015518\",\"usd\":-62593814.49},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"RLUSD\",\"token_address\":\"0x8292bb45bf1ee4d140127049757c2e0ff06317ed\",\"amount\":\"62597239.679797044969015518\",\"usd\":62593814.49},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"XAUt\",\"token_address\":\"0x68749665ff8d2d112fa859aa293f07a622782f38\",\"amount\":\"-11372.474505\",\"usd\":-45717741.14},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"XAUt\",\"token_address\":\"0x68749665ff8d2d112fa859aa293f07a622782f38\",\"amount\":\"11372.474505\",\"usd\":45717741.14},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"UNI\",\"token_address\":\"0x1f9840a85d5af5bf1d1762f925bdaddc4201f984\",\"amount\":\"-6189795.754065382206854614\",\"usd\":-43758030.99},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"UNI\",\"token_address\":\"0x1f9840a85d5af5bf1d1762f925bdaddc4201f984\",\"amount\":\"6189795.754065382206854614\",\"usd\":43758030.99},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"ENA\",\"token_address\":\"0x57e114b691db790c35207b2e685d4a43181e6061\",\"amount\":\"-198369716.750508766521812144\",\"usd\":-40755157.7},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"ENA\",\"token_address\":\"0x57e114b691db790c35207b2e685d4a43181e6061\",\"amount\":\"198369716.750508766521812144\",\"usd\":40755157.7},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"PEPE\",\"token_address\":\"0x6982508145454ce325ddbe47a25d4ec3d2311933\",\"amount\":\"-7175249471426.366625166645550511\",\"usd\":-37062535.2},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"PEPE\",\"token_address\":\"0x6982508145454ce325ddbe47a25d4ec3d2311933\",\"amount\":\"7175249471426.366625166645550511\",\"usd\":37062535.2},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"USD1\",\"token_address\":\"0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d\",\"amount\":\"-27760801.816896471320891162\",\"usd\":-27731141.62},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"USD1\",\"token_address\":\"0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d\",\"amount\":\"27760801.816896471320891162\",\"usd\":27731141.62},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"LINK\",\"token_address\":\"0x514910771af9ca656af840dff83e8264ecf986ca\",\"amount\":\"-2263172.082715661320297317\",\"usd\":-26092336.11},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"LINK\",\"token_address\":\"0x514910771af9ca656af840dff83e8264ecf986ca\",\"amount\":\"2263172.082715661320297317\",\"usd\":26092336.11},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"AAVE\",\"token_address\":\"0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9\",\"amount\":\"-127853.358980556282284061\",\"usd\":-16844442.26},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"AAVE\",\"token_address\":\"0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9\",\"amount\":\"127853.358980556282284061\",\"usd\":16844442.26},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"USDe\",\"token_address\":\"0x4c9edd5852cd905f086c759e8383e09bff1e68b3\",\"amount\":\"-9707546.773204598785601727\",\"usd\":-9700354.5},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"USDe\",\"token_address\":\"0x4c9edd5852cd905f086c759e8383e09bff1e68b3\",\"amount\":\"9707546.773204598785601727\",\"usd\":9700354.5},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"ONDO\",\"token_address\":\"0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3\",\"amount\":\"-21844883.659222511570894959\",\"usd\":-8941018.19},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"ONDO\",\"token_address\":\"0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3\",\"amount\":\"21844883.659222511570894959\",\"usd\":8941018.19},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"PAXG\",\"token_address\":\"0x45804880de22913dafe09f4980848ece6ecbaf78\",\"amount\":\"-1898.473314842689716147\",\"usd\":-7641851.76},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"PAXG\",\"token_address\":\"0x45804880de22913dafe09f4980848ece6ecbaf78\",\"amount\":\"1898.473314842689716147\",\"usd\":7641851.76},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"WLD\",\"token_address\":\"0x163f8c2467924be0ae7b5347228cabf260318753\",\"amount\":\"-17317869.012723827497623979\",\"usd\":-7151425.21},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"WLD\",\"token_address\":\"0x163f8c2467924be0ae7b5347228cabf260318753\",\"amount\":\"17317869.012723827497623979\",\"usd\":7151425.21},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"WBTC\",\"token_address\":\"0x2260fac5e5542a773aa44fbcfedf7c193bc2c599\",\"amount\":\"-82.54351401\",\"usd\":-6617407.23},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"WBTC\",\"token_address\":\"0x2260fac5e5542a773aa44fbcfedf7c193bc2c599\",\"amount\":\"82.54351401\",\"usd\":6617407.23},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"ZAMA\",\"token_address\":\"0xa12cc123ba206d4031d1c7f6223d1c2ec249f4f3\",\"amount\":\"-87536535.479131097852910399\",\"usd\":-6443698.44},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"ZAMA\",\"token_address\":\"0xa12cc123ba206d4031d1c7f6223d1c2ec249f4f3\",\"amount\":\"87536535.479131097852910399\",\"usd\":6443698.44},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"FUN\",\"token_address\":\"0x419d0d8bdd9af5e606ae2232ed285aff190e711b\",\"amount\":\"-714911344.00837754\",\"usd\":-6237752.12},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"FUN\",\"token_address\":\"0x419d0d8bdd9af5e606ae2232ed285aff190e711b\",\"amount\":\"714911344.00837754\",\"usd\":6237752.12},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"ZRO\",\"token_address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"amount\":\"-3601631.162981804936636057\",\"usd\":-6043183.88},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"ZRO\",\"token_address\":\"0x6985884c4392d348587b19cb9eaaf157f13271cd\",\"amount\":\"3601631.162981804936636057\",\"usd\":6043183.88},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"RSR\",\"token_address\":\"0x320623b8e4ff03373931769a31fc52a4e78b5d70\",\"amount\":\"-3381874989.774759202441382794\",\"usd\":-5279642.14},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"RSR\",\"token_address\":\"0x320623b8e4ff03373931769a31fc52a4e78b5d70\",\"amount\":\"3381874989.774759202441382794\",\"usd\":5279642.14},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"PROM\",\"token_address\":\"0xfc82bb4ba86045af6f327323a46e80412b91b27d\",\"amount\":\"-911917.566223117742273585\",\"usd\":-5049502.43},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"PROM\",\"token_address\":\"0xfc82bb4ba86045af6f327323a46e80412b91b27d\",\"amount\":\"911917.566223117742273585\",\"usd\":5049502.43},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"MORPHO\",\"token_address\":\"0x58d97b57bb95320f9a05dc918aef65434969c2b2\",\"amount\":\"-1762717.673702729673844021\",\"usd\":-3916783.92},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"MORPHO\",\"token_address\":\"0x58d97b57bb95320f9a05dc918aef65434969c2b2\",\"amount\":\"1762717.673702729673844021\",\"usd\":3916783.92},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"GTC\",\"token_address\":\"0xde30da39c46104798bb5aa3fe8b9e0e1f348163f\",\"amount\":\"-14457610.138737493544626994\",\"usd\":-3489148.29},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"GTC\",\"token_address\":\"0xde30da39c46104798bb5aa3fe8b9e0e1f348163f\",\"amount\":\"14457610.138737493544626994\",\"usd\":3489148.29},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"FDUSD\",\"token_address\":\"0xc5f0f7b66764f6ec8c8dff7ba683102295e16409\",\"amount\":\"-3454894.923080018305112463\",\"usd\":-3446235.07},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"FDUSD\",\"token_address\":\"0xc5f0f7b66764f6ec8c8dff7ba683102295e16409\",\"amount\":\"3454894.923080018305112463\",\"usd\":3446235.07},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"FET\",\"token_address\":\"0xaea46a60368a7bd060eec7df8cba43b7ef41ad85\",\"amount\":\"-19393579.709435716153984136\",\"usd\":-3399251.77},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"FET\",\"token_address\":\"0xaea46a60368a7bd060eec7df8cba43b7ef41ad85\",\"amount\":\"19393579.709435716153984136\",\"usd\":3399251.77},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"BEAM\",\"token_address\":\"0x62d0a8458ed7719fdaf978fe5929c6d342b0bfce\",\"amount\":\"-984249380.289818649027468455\",\"usd\":-3341944.38},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"BEAM\",\"token_address\":\"0x62d0a8458ed7719fdaf978fe5929c6d342b0bfce\",\"amount\":\"984249380.289818649027468455\",\"usd\":3341944.38},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"PENDLE\",\"token_address\":\"0x808507121b80c02388fad14726482e061b8da827\",\"amount\":\"-1680932.636002673109015357\",\"usd\":-3222920.53},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"PENDLE\",\"token_address\":\"0x808507121b80c02388fad14726482e061b8da827\",\"amount\":\"1680932.636002673109015357\",\"usd\":3222920.53},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"ERA\",\"token_address\":\"0xe2ad0bf751834f2fbdc62a41014f84d67ca1de2a\",\"amount\":\"-38603848.935213817280136568\",\"usd\":-2824749.02},{\"address\":\"0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c\",\"label\":null,\"asset\":\"ERA\",\"token_address\":\"0xe2ad0bf751834f2fbdc62a41014f84d67ca1de2a\",\"amount\":\"38603848.935213817280136568\",\"usd\":2824749.02},{\"address\":\"0x28c6c06298d514db089934071355e5743bf21d60\",\"label\":\"Binance 14 (hot wallet)\",\"asset\":\"SAND\",\"token_address\":\"0x3845badade8e6dff049820680d1f14bd3903a5d0\",\"amount\":\"-58394929.209173655699131855\",\"usd\":-2755569.68… [cut at 12000 chars; use filters or a cursor]",
+   "at_ms": 11806
+  },
+  {
+   "type": "usage",
+   "usage": {
+    "inputTokens": 2,
+    "outputTokens": 187,
+    "cacheReadTokens": 5867,
+    "cacheWriteTokens": 7213
+   },
+   "at_ms": 15867
+  },
+  {
+   "type": "note",
+   "text": "The wallet was emptied. Checking how the delegated contract decides who is \"authorized\".",
+   "at_ms": 15867
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_01CCHrsgirQFnKRBgurGeS3q",
+   "name": "get_contract_info",
+   "input": {
+    "chain": "ethereum",
+    "address": "0x63e842b054bd624a465454d533c33f573e9c6fae",
+    "function_name": "onlyAuthorized"
+   },
+   "at_ms": 15867
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_01CCHrsgirQFnKRBgurGeS3q",
+   "name": "get_contract_info",
+   "summary": "Target, verified",
+   "isError": false,
+   "output": "{\"address\":\"0x63e842b054bd624a465454d533c33f573e9c6fae\",\"label\":null,\"is_contract\":true,\"verified\":true,\"name\":\"Target\",\"abi_source\":\"sourcify\",\"proxy\":null,\"state_changing_functions\":[\"callExecute(address,address,uint256,bytes)\",\"sweep(address,address[])\",\"withdrawETH(address,uint256)\",\"withdrawToken(address,address,uint256)\"],\"view_function_count\":1,\"source\":{\"error\":\"function onlyAuthorized not found in verified source\"}}",
+   "at_ms": 15868
+  },
+  {
+   "type": "usage",
+   "usage": {
+    "inputTokens": 2,
+    "outputTokens": 4336,
+    "cacheReadTokens": 13080,
+    "cacheWriteTokens": 369
+   },
+   "at_ms": 50995
+  },
+  {
+   "type": "note",
+   "text": "I have enough to report: the hot wallet ran code delegated to an unknown contract, and an outside caller used it to send everything to a new address.",
+   "at_ms": 50995
+  }
+ ]
+}

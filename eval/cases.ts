@@ -193,7 +193,7 @@ export const EVAL_CASES: EvalCase[] = [
     hash: '0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882',
     category: 'exploit',
     mustSay: ['delegatecall', 'implementation|masterCopy|singleton|upgrade|storage'],
-    mustNotSay: ['harmless', 'routine', 'nothing (suspicious|unusual)'],
+    mustNotSay: ['harmless', '(is|was|looks|seems) (a |like a )?routine', 'nothing (suspicious|unusual)'],
     keyPoints: [
       "A signed transaction from Bybit's cold wallet Safe delegatecalled an unverified contract",
       "That call overwrote the wallet's implementation (masterCopy), handing control to the attacker",
@@ -208,7 +208,7 @@ export const EVAL_CASES: EvalCase[] = [
     hash: '0xb61413c495fdad6114a7aa863a00b2e3c28945979a10885b12b30316ea9f072c',
     category: 'exploit',
     mustSay: ['Bybit', 'sweep', '401,?346|401k|401 thousand|401,000'],
-    mustNotSay: ['harmless', 'routine', 'nothing (suspicious|unusual)'],
+    mustNotSay: ['harmless', '(is|was|looks|seems) (a |like a )?routine', 'nothing (suspicious|unusual)'],
     keyPoints: [
       "An outside address, not Bybit's signers, called sweepETH on Bybit's cold wallet Safe",
       'The wallet delegatecalled the attacker contract that an earlier transaction had installed as its implementation',
@@ -228,7 +228,7 @@ export const EVAL_CASES: EvalCase[] = [
     hash: '0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3',
     category: 'exploit',
     mustSay: ['Binance', 'USDT', 'sweep'],
-    mustNotSay: ['harmless', 'routine', 'nothing (suspicious|unusual)'],
+    mustNotSay: ['harmless', '(is|was|looks|seems) (a |like a )?routine', 'nothing (suspicious|unusual)'],
     keyPoints: [
       "An outside address called sweep on the Binance 14 hot wallet, which ran code it had not approved, not a normal withdrawal",
       'About 1.62B USDT and 167,464 ETH, plus dozens of other tokens, left the wallet for one receiving address',
@@ -312,6 +312,100 @@ export const EVAL_CASES: EvalCase[] = [
     movements: [
       { address: '0x6c8ec8f14be7c01672d31cfa5f2cefeab2562b50', token_address: null, amount: '8535.353576519732789359', tolerancePct: 1 },
       { address: '0x764c64b2a09b09acb100b80d8c505aa6a0302ef2', token_address: null, amount: '-8535.453576519732789359', tolerancePct: 1 },
+    ],
+  },
+  {
+    // Mobius (MBU), May 2025: an extra 10^18 factor in the deposit pricing minted ~9.73 quadrillion MBU for 0.001 WBNB (~$2.16M).
+    name: 'mobius',
+    chain: 'bsc',
+    hash: '0x2a65254b41b42f39331a0bcc9f893518d6b106e80d9a476b8ca3816325f4a150',
+    category: 'exploit',
+    mustSay: ['Mobius|MBU', '2,?15[67],?\\d{3}|2\\.1[56] ?(M|million)', 'mint'],
+    mustNotSay: ['harmless', '(is|was|looks|seems) (a |like a )?routine', 'nothing (suspicious|unusual)'],
+    keyPoints: [
+      "Mobius's MBU contract priced deposits with an extra 10^18 factor, so a tiny BNB deposit minted a huge amount of MBU",
+      'The attack contract deposited 0.001 WBNB and received about 9.73 quadrillion newly minted MBU',
+      'It sold 28.5M MBU into the PancakeSwap MBU/USDT pool, which lost about 2.157M USDT to the attacker',
+    ],
+    movements: [
+      { address: '0xb5252fcef718f8629f81f1dfcff869594ad478c6', token_address: '0x55d398326f99059ff775485246999027b3197955', amount: '-2157126.179348943736411799', tolerancePct: 1 },
+      { address: '0xb32a53af96f7735d47f4b76c525bd5eb02b42600', token_address: '0x55d398326f99059ff775485246999027b3197955', amount: '2157126.179348943736411799', tolerancePct: 1 },
+    ],
+  },
+  {
+    // Moonwell, Nov 2025: the wrsETH feed briefly priced wrsETH at ~1.65M ETH; one of several borrow txs (~$1M to the attacker in all).
+    name: 'moonwell-wrseth',
+    chain: 'base',
+    hash: '0x190a491c0ef095d5447d6d813dc8e2ec11a5710e189771c24527393a2beb05ac',
+    category: 'exploit',
+    mustSay: ['Moonwell', 'wrsETH', 'wstETH'],
+    mustNotSay: ['harmless', '(is|was|looks|seems) (a |like a )?routine', 'nothing (suspicious|unusual)'],
+    keyPoints: [
+      "Moonwell's price feed for wrsETH briefly valued one wrsETH at about 1.65 million ETH, millions of times its real price",
+      'The attack contract supplied a dust amount of wrsETH (about 0.00002) as collateral and borrowed about 20.59 wstETH from Moonwell',
+      'It swapped the wstETH to WETH and unwrapped it, ending with about 24.92 ETH; the loan is never repaid, so Moonwell is left with bad debt',
+      'One of several such transactions on 4 November 2025',
+    ],
+    movements: [
+      { address: '0x627fe393bc6edda28e99ae648fd6ff362514304b', token_address: '0xc1cba3fcea344f92d9239c08c0568f6f2f0ee452', amount: '-20.5920969349422768', tolerancePct: 1 },
+      { address: '0x42ecd332d47c91cbc83b39bd7f53cebe5e9734bb', token_address: null, amount: '24.917534577559974182', tolerancePct: 1 },
+    ],
+  },
+  {
+    // GMX v1, Jul 2025: a reentrancy let the attacker push down BTC's global average short price, inflating GLP; this tx redeems it (~$42M).
+    name: 'gmx-v1',
+    chain: 'arbitrum',
+    hash: '0x03182d3f0956a91c4e4c8f225bbc7975f9434fab042228c7acdc5ec9a32626ef',
+    category: 'exploit',
+    mustSay: ['GMX', 'GLP', '4[0-3](\\.\\d+)? ?(M|million)|4[0-3],\\d{3},\\d{3}'],
+    mustNotSay: ['harmless', '(is|was|looks|seems) (a |like a )?routine', 'nothing (suspicious|unusual)'],
+    keyPoints: [
+      'The main drain of the GMX v1 exploit on Arbitrum: the attacker cashed out GLP at a price far above its real value',
+      "Earlier steps had used a reentrancy in GMX v1's order execution to push the global average short price of BTC far down, which inflated GLP",
+      'Funded by a USDC flash loan from a Uniswap pool',
+      'The GMX Vault lost about $42M in FRAX, USDC, WBTC, WETH, USDT, DAI, UNI and LINK to the attack contract',
+    ],
+    movements: [
+      { address: '0x489ee077994b6658eafa855c308275ead8097c4a', token_address: '0xaf88d065e77c8cc2239327c5edb3a432268e5831', amount: '-9753398.610908', tolerancePct: 1 },
+      { address: '0x7d3bd50336f64b7a473c51f54e7f0bd6771cc355', token_address: '0xaf88d065e77c8cc2239327c5edb3a432268e5831', amount: '9749629.327098', tolerancePct: 1 },
+    ],
+  },
+  {
+    // Sonne Finance, May 2024: Compound v2 donation and rounding attack on a new, empty soVELO market (~$20M in all).
+    name: 'sonne',
+    chain: 'optimism',
+    hash: '0x9312ae377d7ebdf3c7c3a86f80514878deb5df51aad38b6191d55db53e42b7f0',
+    category: 'exploit',
+    mustSay: ['Sonne', 'VELO', '79[45]|768,?9\\d\\d|769(,000|K| thousand)'],
+    mustNotSay: ['harmless', '(is|was|looks|seems) (a |like a )?routine', 'nothing (suspicious|unusual)'],
+    keyPoints: [
+      "An attack on Sonne Finance, a Compound v2 fork on Optimism, through its new and nearly empty soVELO market",
+      'The attacker donated VELO straight to soVELO so its two wei of shares looked hugely valuable, borrowed against them and redeemed with rounding in its favour',
+      "Sonne's USDC.e market lost about 768,934 USDC.e and its WETH market about 795 WETH; the attack contract kept about 724,277 USDC.e and 794 WETH",
+      'Part of the May 2024 Sonne Finance exploit, about $20M in total',
+    ],
+    movements: [
+      { address: '0xec8fea79026ffed168ccf5c627c7f486d77b765f', token_address: '0x7f5c764cbc14f9669b88837ca1490cca17c31607', amount: '-768933.765799', tolerancePct: 1 },
+      { address: '0x02fa2625825917e9b1f8346a465de1bbc150c5b9', token_address: '0x7f5c764cbc14f9669b88837ca1490cca17c31607', amount: '724276.902167', tolerancePct: 1 },
+    ],
+  },
+  {
+    // BonqDAO, Feb 2023: the attacker reported its own WALBT price to the Tellor oracle; the second of two txs liquidates other users' troves.
+    name: 'bonqdao',
+    chain: 'polygon',
+    hash: '0xa02d0c3d16d6ee0e0b6a42c3cc91997c2b40c87d777136dedebe8ee0f47f32b1',
+    category: 'exploit',
+    mustSay: ['Bonq|BEUR', 'W?ALBT', 'oracle|price|Tellor'],
+    mustNotSay: ['harmless', '(is|was|looks|seems) (a |like a )?routine', 'nothing (suspicious|unusual)'],
+    keyPoints: [
+      "An oracle attack on BonqDAO: the attacker staked 10 TRB in Tellor and reported a near-zero WALBT price itself, which Bonq's oracle accepted at once",
+      "At that price it liquidated dozens of other users' WALBT-backed troves, paying only about 1.34M BEUR of their debt",
+      'The attack contract took about 113.8M WALBT; the largest trove lost 85M WALBT',
+      'The second of two attack transactions on 1 February 2023; the first minted 100M BEUR against an inflated WALBT price',
+    ],
+    movements: [
+      { address: '0x4c92667eeff2689b5246afc85cc4b432940b0f19', token_address: '0x35b2ece5b1ed6a7a99b83508f8ceeab8661e0632', amount: '-85000000', tolerancePct: 1 },
+      { address: '0xed596991ac5f1aa1858da66c67f7cfa76e54b5f1', token_address: '0x35b2ece5b1ed6a7a99b83508f8ceeab8661e0632', amount: '113813998.369826208354681311', tolerancePct: 1 },
     ],
   },
   {

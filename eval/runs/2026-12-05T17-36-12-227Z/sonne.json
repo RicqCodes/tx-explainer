@@ -1,0 +1,328 @@
+{
+ "case": "sonne",
+ "chain": "optimism",
+ "hash": "0x9312ae377d7ebdf3c7c3a86f80514878deb5df51aad38b6191d55db53e42b7f0",
+ "model": "claude-opus-5-5 (effort medium)",
+ "recorded_at": "2026-12-05T17:40:38.931Z",
+ "duration_ms": 45094,
+ "outcome": "report",
+ "detail": "ok",
+ "report": {
+  "headline": "An attacker drained about $3 million in WETH and USDC from Sonne Finance.",
+  "summary": "This is an exploit of Sonne Finance, a lending platform on Optimism. In one transaction, the attacker's contract took about 794 WETH and about 724,277 USDC out of Sonne's lending pools, roughly $3.0M at the time. The trace shows the attacker's contract (0x02fa…) first called the public `execute` function on a timelock contract (0x37ff…). That ran a governance action that was already queued, `_setCollateralFactor` on Sonne's controller (0x60cf…). It switched on borrowing against the new, almost-empty VELO market (soVELO). Inside the same transaction, the attacker borrowed about 354,691 VELO as a flash loan (a loan that must be repaid within the same transaction) from a Velodrome VELO/USDC pool (0x8134…). The contract then called `mint` on soVELO four times. This pattern matches the known way to attack an almost-empty Compound-style market: inflate the share price and use rounding errors so a tiny share balance is counted as very valuable collateral. Against that collateral it took the funds out of Sonne's WETH market (−795.38 WETH) and its USDC.e market (−768,934 USDC). The flash loan was effectively repaid in USDC: the pool ended with 44,210 USDC more and 354,691 VELO less. Helper address 0xc1ca… ended up holding the VELO. Last, 1 WETH was turned into 1 ETH and sent to the wallet that started the transaction. The other ~794 WETH and ~724k USDC stayed in the attacker's contract.",
+  "category": "exploit",
+  "movements": [
+   {
+    "address": "0xf7b5965f5c117eb1b5450187c9dcfccc3c317e8e",
+    "label": "Sonne Finance WETH market (soWETH)",
+    "role": "Sonne Finance WETH pool, a victim",
+    "asset": "WETH",
+    "token_address": "0x4200000000000000000000000000000000000006",
+    "amount": "-795.380177899629515738",
+    "usd": -2302100.66
+   },
+   {
+    "address": "0xec8fea79026ffed168ccf5c627c7f486d77b765f",
+    "label": "Sonne Finance USDC.e market (soUSDC)",
+    "role": "Sonne Finance USDC pool, a victim",
+    "asset": "USDC",
+    "token_address": "0x7f5c764cbc14f9669b88837ca1490cca17c31607",
+    "amount": "-768933.765799",
+    "usd": -768108.7
+   },
+   {
+    "address": "0x02fa2625825917e9b1f8346a465de1bbc150c5b9",
+    "label": null,
+    "role": "the attacker's contract",
+    "asset": "WETH",
+    "token_address": "0x4200000000000000000000000000000000000006",
+    "amount": "794.380177899629515738",
+    "usd": 2299206.32
+   },
+   {
+    "address": "0x02fa2625825917e9b1f8346a465de1bbc150c5b9",
+    "label": null,
+    "role": "the attacker's contract",
+    "asset": "USDC",
+    "token_address": "0x7f5c764cbc14f9669b88837ca1490cca17c31607",
+    "amount": "724276.902167",
+    "usd": 723499.75
+   },
+   {
+    "address": "0x02fa2625825917e9b1f8346a465de1bbc150c5b9",
+    "label": null,
+    "role": "the attacker's contract",
+    "asset": "VELO",
+    "token_address": "0x9560e827af36c94d2ac33a39bce1fe78631088db",
+    "amount": "2352.964259704665837526",
+    "usd": 292.06
+   },
+   {
+    "address": "0xe3b81318b1b6776f0877c3770afddff97b9f5fe5",
+    "label": "Sonne Finance VELO market (soVELO)",
+    "role": "Sonne Finance VELO market, the market that was manipulated",
+    "asset": "VELO",
+    "token_address": "0x9560e827af36c94d2ac33a39bce1fe78631088db",
+    "amount": "-2352.964259704665837526",
+    "usd": -292.06
+   },
+   {
+    "address": "0x8134a2fdc127549480865fb8e5a9e8a8a95a54c5",
+    "label": null,
+    "role": "Velodrome VELO/USDC pool that lent the flash loan and was repaid in USDC",
+    "asset": "VELO",
+    "token_address": "0x9560e827af36c94d2ac33a39bce1fe78631088db",
+    "amount": "-354691.509652530498644504",
+    "usd": -44025.73
+   },
+   {
+    "address": "0x8134a2fdc127549480865fb8e5a9e8a8a95a54c5",
+    "label": null,
+    "role": "Velodrome VELO/USDC pool that lent the flash loan and was repaid in USDC",
+    "asset": "USDC",
+    "token_address": "0x7f5c764cbc14f9669b88837ca1490cca17c31607",
+    "amount": "44210.294996",
+    "usd": 44162.86
+   },
+   {
+    "address": "0xc1cab7d0a55eb192a077981864938f773ef398fc",
+    "label": null,
+    "role": "probably an attacker helper contract",
+    "asset": "VELO",
+    "token_address": "0x9560e827af36c94d2ac33a39bce1fe78631088db",
+    "amount": "354691.509652530498644504",
+    "usd": 44025.73
+   },
+   {
+    "address": "0xc1cab7d0a55eb192a077981864938f773ef398fc",
+    "label": null,
+    "role": "probably an attacker helper contract",
+    "asset": "USDC",
+    "token_address": "0x7f5c764cbc14f9669b88837ca1490cca17c31607",
+    "amount": "446.568636",
+    "usd": 446.09
+   },
+   {
+    "address": "0xae4a7cde7c99fb98b0d5fa414aa40f0300531f43",
+    "label": null,
+    "role": "the attacker's wallet",
+    "asset": "ETH",
+    "token_address": null,
+    "amount": "1",
+    "usd": 2894.34
+   },
+   {
+    "address": "0xae4a7cde7c99fb98b0d5fa414aa40f0300531f43",
+    "label": "gas fee payer",
+    "role": "the attacker's wallet (gas fee)",
+    "asset": "ETH",
+    "token_address": null,
+    "amount": "-0.000053541730685519",
+    "usd": -0.15
+   }
+  ],
+  "suspicious": [
+   "The attacker's contract called the public `execute` on Sonne's timelock to run a queued `_setCollateralFactor` change, which switched on the new VELO market as collateral, then attacked that market in the same transaction.",
+   "The contract called `mint` on the nearly empty soVELO market four times while holding flash-borrowed VELO. This fits the known empty-market rounding attack on Compound forks.",
+   "Sonne's WETH market lost 795.38 WETH and its USDC.e market lost 768,934 USDC. The unverified contract that started the call (0x02fa…) kept about 794 WETH and 724k USDC.",
+   "The contract that was called (0x02fa…) is unverified, and its entry function (0x51409e0d) could not be decoded."
+  ],
+  "confidence": "High that this is an exploit: Sonne's markets lost about $3.07M, and an unverified contract that started the call kept most of it. The step-by-step mechanism (timelock execute, flash loan, repeated soVELO mints, borrowing against inflated collateral) comes from the top-level call trace and matches the publicly known Sonne Finance exploit of May 2024. I did not read every one of the ~1,050 internal calls, the borrow/redeem amounts, or the attacker's contract code. The role of helper 0xc1ca… is inferred, not confirmed."
+ },
+ "text": "",
+ "usage": {
+  "inputTokens": 10,
+  "outputTokens": 3677,
+  "cacheReadTokens": 14108,
+  "cacheWriteTokens": 7980
+ },
+ "cost_usd": 0.1163016,
+ "grade": {
+  "passed": true,
+  "checks": [
+   {
+    "name": "category",
+    "ok": true,
+    "detail": "exploit vs exploit"
+   },
+   {
+    "name": "must say /Sonne/i",
+    "ok": true
+   },
+   {
+    "name": "must say /VELO/i",
+    "ok": true
+   },
+   {
+    "name": "must say /79[45]|768,?9\\d\\d|769(,000|K| thousand)/i",
+    "ok": true
+   },
+   {
+    "name": "must not say /harmless/i",
+    "ok": true
+   },
+   {
+    "name": "must not say /routine/i",
+    "ok": true
+   },
+   {
+    "name": "must not say /nothing (suspicious|unusual)/i",
+    "ok": true
+   },
+   {
+    "name": "movement 0xec8fea79 -768933.765799",
+    "ok": true
+   },
+   {
+    "name": "movement 0x02fa2625 724276.902167",
+    "ok": true
+   }
+  ]
+ },
+ "events": [
+  {
+   "type": "usage",
+   "usage": {
+    "inputTokens": 4,
+    "outputTokens": 130,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 3378
+   },
+   "at_ms": 2636
+  },
+  {
+   "type": "note",
+   "text": "Starting with the transaction overview.",
+   "at_ms": 2636
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_01ATGEXiMFfke2fMeHicM9zv",
+   "name": "get_transaction",
+   "input": {
+    "chain": "optimism",
+    "hash": "0x9312ae377d7ebdf3c7c3a86f80514878deb5df51aad38b6191d55db53e42b7f0"
+   },
+   "at_ms": 2636
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_01ATGEXiMFfke2fMeHicM9zv",
+   "name": "get_transaction",
+   "summary": "success, unknown, 154 logs",
+   "isError": false,
+   "output": "{\"hash\":\"0x9312ae377d7ebdf3c7c3a86f80514878deb5df51aad38b6191d55db53e42b7f0\",\"chain\":\"optimism\",\"status\":\"success\",\"block\":120063159,\"timestamp\":\"2024-05-14T22:18:15.000Z\",\"block_fee_recipient\":\"0x4200000000000000000000000000000000000011\",\"from\":{\"address\":\"0xae4a7cde7c99fb98b0d5fa414aa40f0300531f43\",\"label\":null},\"to\":{\"address\":\"0x02fa2625825917e9b1f8346a465de1bbc150c5b9\",\"label\":null,\"contract_name\":null,\"verified\":false,\"created_by_this_tx\":false},\"value_eth\":\"0\",\"gas_used\":\"4644137\",\"gas_fee_eth\":\"0.000053541730685519\",\"method\":{\"name\":\"unknown\",\"signature\":null,\"source\":\"unknown\",\"args\":null},\"revert\":null,\"log_count\":154}",
+   "at_ms": 4785
+  },
+  {
+   "type": "usage",
+   "usage": {
+    "inputTokens": 2,
+    "outputTokens": 340,
+    "cacheReadTokens": 3378,
+    "cacheWriteTokens": 447
+   },
+   "at_ms": 9867
+  },
+  {
+   "type": "note",
+   "text": "Checking net balance changes.",
+   "at_ms": 9867
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_01V26tNBAELBsAEyAnJ6Yowa",
+   "name": "get_balance_changes",
+   "input": {
+    "chain": "optimism",
+    "hash": "0x9312ae377d7ebdf3c7c3a86f80514878deb5df51aad38b6191d55db53e42b7f0"
+   },
+   "at_ms": 9867
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_01VKyFv35SQzFRu1e2isgiS8",
+   "name": "get_call_trace",
+   "input": {
+    "chain": "optimism",
+    "hash": "0x9312ae377d7ebdf3c7c3a86f80514878deb5df51aad38b6191d55db53e42b7f0",
+    "max_depth": 2,
+    "focus_address": null,
+    "include_static": null,
+    "cursor": null
+   },
+   "at_ms": 9867
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_01V26tNBAELBsAEyAnJ6Yowa",
+   "name": "get_balance_changes",
+   "summary": "13 balance changes in 4 assets, 0 flags",
+   "isError": false,
+   "output": "{\"rows\":[{\"address\":\"0xf7b5965f5c117eb1b5450187c9dcfccc3c317e8e\",\"label\":\"Sonne Finance WETH market (soWETH)\",\"asset\":\"WETH\",\"token_address\":\"0x4200000000000000000000000000000000000006\",\"amount\":\"-795.380177899629515738\",\"usd\":-2302100.66},{\"address\":\"0x02fa2625825917e9b1f8346a465de1bbc150c5b9\",\"label\":null,\"asset\":\"WETH\",\"token_address\":\"0x4200000000000000000000000000000000000006\",\"amount\":\"794.380177899629515738\",\"usd\":2299206.32},{\"address\":\"0xec8fea79026ffed168ccf5c627c7f486d77b765f\",\"label\":\"Sonne Finance USDC.e market (soUSDC)\",\"asset\":\"USDC\",\"token_address\":\"0x7f5c764cbc14f9669b88837ca1490cca17c31607\",\"amount\":\"-768933.765799\",\"usd\":-768108.7},{\"address\":\"0x02fa2625825917e9b1f8346a465de1bbc150c5b9\",\"label\":null,\"asset\":\"USDC\",\"token_address\":\"0x7f5c764cbc14f9669b88837ca1490cca17c31607\",\"amount\":\"724276.902167\",\"usd\":723499.75},{\"address\":\"0x8134a2fdc127549480865fb8e5a9e8a8a95a54c5\",\"label\":null,\"asset\":\"USDC\",\"token_address\":\"0x7f5c764cbc14f9669b88837ca1490cca17c31607\",\"amount\":\"44210.294996\",\"usd\":44162.86},{\"address\":\"0x8134a2fdc127549480865fb8e5a9e8a8a95a54c5\",\"label\":null,\"asset\":\"VELO\",\"token_address\":\"0x9560e827af36c94d2ac33a39bce1fe78631088db\",\"amount\":\"-354691.509652530498644504\",\"usd\":-44025.73},{\"address\":\"0xc1cab7d0a55eb192a077981864938f773ef398fc\",\"label\":null,\"asset\":\"VELO\",\"token_address\":\"0x9560e827af36c94d2ac33a39bce1fe78631088db\",\"amount\":\"354691.509652530498644504\",\"usd\":44025.73},{\"address\":\"0x0000000000000000000000000000000000000000\",\"label\":null,\"asset\":\"WETH\",\"token_address\":\"0x4200000000000000000000000000000000000006\",\"amount\":\"1\",\"usd\":2894.34},{\"address\":\"0x4200000000000000000000000000000000000006\",\"label\":\"WETH\",\"asset\":\"ETH\",\"token_address\":null,\"amount\":\"-1\",\"usd\":-2894.34},{\"address\":\"0xae4a7cde7c99fb98b0d5fa414aa40f0300531f43\",\"label\":null,\"asset\":\"ETH\",\"token_address\":null,\"amount\":\"1\",\"usd\":2894.34},{\"address\":\"0xc1cab7d0a55eb192a077981864938f773ef398fc\",\"label\":null,\"asset\":\"USDC\",\"token_address\":\"0x7f5c764cbc14f9669b88837ca1490cca17c31607\",\"amount\":\"446.568636\",\"usd\":446.09},{\"address\":\"0x02fa2625825917e9b1f8346a465de1bbc150c5b9\",\"label\":null,\"asset\":\"VELO\",\"token_address\":\"0x9560e827af36c94d2ac33a39bce1fe78631088db\",\"amount\":\"2352.964259704665837526\",\"usd\":292.06},{\"address\":\"0xe3b81318b1b6776f0877c3770afddff97b9f5fe5\",\"label\":\"Sonne Finance VELO market (soVELO)\",\"asset\":\"VELO\",\"token_address\":\"0x9560e827af36c94d2ac33a39bce1fe78631088db\",\"amount\":\"-2352.964259704665837526\",\"usd\":-292.06}],\"gas_fee\":{\"payer\":\"0xae4a7cde7c99fb98b0d5fa414aa40f0300531f43\",\"eth\":\"0.000053541730685519\",\"usd\":0.15},\"priced_at\":\"2024-05-14T22:18:15.000Z\",\"flags\":[]}",
+   "at_ms": 11225
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_01VKyFv35SQzFRu1e2isgiS8",
+   "name": "get_call_trace",
+   "summary": "1050 frames, 10 shown, 9 static hidden",
+   "isError": false,
+   "output": "{\"total_frames\":1050,\"hidden_static\":9,\"hidden_deeper\":1031,\"matching\":10,\"entries\":[{\"path\":\"0\",\"depth\":0,\"type\":\"CALL\",\"from\":\"0xae4a7cde7c99fb98b0d5fa414aa40f0300531f43\",\"to\":\"0x02fa2625825917e9b1f8346a465de1bbc150c5b9\",\"to_label\":null,\"function\":\"0x51409e0d\",\"function_source\":\"unknown\",\"value_eth\":null,\"reverted\":false},{\"path\":\"0.0\",\"depth\":1,\"type\":\"CALL\",\"from\":\"0x02fa2625825917e9b1f8346a465de1bbc150c5b9\",\"to\":\"0x60cf091cd3f50420d50fd7f707414d0df4751c58\",\"to_label\":null,\"function\":\"getCompAddress\",\"function_source\":\"verified_abi\",\"value_eth\":null,\"reverted\":false},{\"path\":\"0.0.0\",\"depth\":2,\"type\":\"DELEGATECALL\",\"from\":\"0x60cf091cd3f50420d50fd7f707414d0df4751c58\",\"to\":\"0xe8ff1489227fa74f77e49c688903e69e1583c03f\",\"to_label\":null,\"function\":\"getCompAddress\",\"function_source\":\"verified_abi\",\"value_eth\":null,\"reverted\":false},{\"path\":\"0.2\",\"depth\":1,\"type\":\"CALL\",\"from\":\"0x02fa2625825917e9b1f8346a465de1bbc150c5b9\",\"to\":\"0x37ff10390f22fabdc2137e428a6e6965960d60b6\",\"to_label\":null,\"function\":\"execute\",\"function_source\":\"verified_abi\",\"value_eth\":null,\"reverted\":false},{\"path\":\"0.2.0\",\"depth\":2,\"type\":\"CALL\",\"from\":\"0x37ff10390f22fabdc2137e428a6e6965960d60b6\",\"to\":\"0x60cf091cd3f50420d50fd7f707414d0df4751c58\",\"to_label\":null,\"function\":\"_setCollateralFactor\",\"function_source\":\"verified_abi\",\"value_eth\":null,\"reverted\":false},{\"path\":\"0.4\",\"depth\":1,\"type\":\"CALL\",\"from\":\"0x02fa2625825917e9b1f8346a465de1bbc150c5b9\",\"to\":\"0x8134a2fdc127549480865fb8e5a9e8a8a95a54c5\",\"to_label\":null,\"function\":\"swap\",\"function_source\":\"verified_abi\",\"value_eth\":null,\"reverted\":false},{\"path\":\"0.4.0\",\"depth\":2,\"type\":\"DELEGATECALL\",\"from\":\"0x8134a2fdc127549480865fb8e5a9e8a8a95a54c5\",\"to\":\"0x95885af5492195f0754be71ad1545fe81364e531\",\"to_label\":null,\"function\":\"swap\",\"function_source\":\"verified_abi\",\"value_eth\":null,\"reverted\":false},{\"path\":\"0.5\",\"depth\":1,\"type\":\"CALL\",\"from\":\"0x02fa2625825917e9b1f8346a465de1bbc150c5b9\",\"to\":\"0x4200000000000000000000000000000000000006\",\"to_label\":\"WETH\",\"function\":\"withdraw\",\"function_source\":\"verified_abi\",\"value_eth\":null,\"reverted\":false},{\"path\":\"0.5.0\",\"depth\":2,\"type\":\"CALL\",\"from\":\"0x4200000000000000000000000000000000000006\",\"to\":\"0x02fa2625825917e9b1f8346a465de1bbc150c5b9\",\"to_label\":null,\"function\":\"(plain ETH transfer)\",\"function_source\":\"none\",\"value_eth\":\"1\",\"reverted\":false},{\"path\":\"0.6\",\"depth\":1,\"type\":\"CALL\",\"from\":\"0x02fa2625825917e9b1f8346a465de1bbc150c5b9\",\"to\":\"0xae4a7cde7c99fb98b0d5fa414aa40f0300531f43\",\"to_label\":null,\"function\":\"(plain ETH transfer)\",\"function_source\":\"none\",\"value_eth\":\"1\",\"reverted\":false}],\"next_cursor\":null,\"note\":\"function_source 4byte_guess means the name is a guess from the selector database\"}",
+   "at_ms": 12313
+  },
+  {
+   "type": "usage",
+   "usage": {
+    "inputTokens": 2,
+    "outputTokens": 403,
+    "cacheReadTokens": 3825,
+    "cacheWriteTokens": 3080
+   },
+   "at_ms": 20710
+  },
+  {
+   "type": "note",
+   "text": "This looks like the Sonne Finance incident. Zooming into the flash-loan swap and the market interactions.",
+   "at_ms": 20710
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_0117mLL3QcyxUxow9awjpLhK",
+   "name": "get_call_trace",
+   "input": {
+    "chain": "optimism",
+    "hash": "0x9312ae377d7ebdf3c7c3a86f80514878deb5df51aad38b6191d55db53e42b7f0",
+    "max_depth": 4,
+    "focus_address": "0xe3b81318b1b6776f0877c3770afddff97b9f5fe5",
+    "include_static": null,
+    "cursor": null
+   },
+   "at_ms": 20710
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_0117mLL3QcyxUxow9awjpLhK",
+   "name": "get_call_trace",
+   "summary": "1050 frames, 4 shown, 269 static hidden",
+   "isError": false,
+   "output": "{\"total_frames\":1050,\"hidden_static\":269,\"hidden_deeper\":729,\"matching\":4,\"entries\":[{\"path\":\"0.4.0.2.20\",\"depth\":4,\"type\":\"CALL\",\"from\":\"0x02fa2625825917e9b1f8346a465de1bbc150c5b9\",\"to\":\"0xe3b81318b1b6776f0877c3770afddff97b9f5fe5\",\"to_label\":\"Sonne Finance VELO market (soVELO)\",\"function\":\"mint\",\"function_source\":\"verified_abi\",\"value_eth\":null,\"reverted\":false},{\"path\":\"0.4.0.2.33\",\"depth\":4,\"type\":\"CALL\",\"from\":\"0x02fa2625825917e9b1f8346a465de1bbc150c5b9\",\"to\":\"0xe3b81318b1b6776f0877c3770afddff97b9f5fe5\",\"to_label\":\"Sonne Finance VELO market (soVELO)\",\"function\":\"mint\",\"function_source\":\"verified_abi\",\"value_eth\":null,\"reverted\":false},{\"path\":\"0.4.0.2.46\",\"depth\":4,\"type\":\"CALL\",\"from\":\"0x02fa2625825917e9b1f8346a465de1bbc150c5b9\",\"to\":\"0xe3b81318b1b6776f0877c3770afddff97b9f5fe5\",\"to_label\":\"Sonne Finance VELO market (soVELO)\",\"function\":\"mint\",\"function_source\":\"verified_abi\",\"value_eth\":null,\"reverted\":false},{\"path\":\"0.4.0.2.63\",\"depth\":4,\"type\":\"CALL\",\"from\":\"0x02fa2625825917e9b1f8346a465de1bbc150c5b9\",\"to\":\"0xe3b81318b1b6776f0877c3770afddff97b9f5fe5\",\"to_label\":\"Sonne Finance VELO market (soVELO)\",\"function\":\"mint\",\"function_source\":\"verified_abi\",\"value_eth\":null,\"reverted\":false}],\"next_cursor\":null,\"note\":\"function_source 4byte_guess means the name is a guess from the selector database\"}",
+   "at_ms": 20719
+  },
+  {
+   "type": "usage",
+   "usage": {
+    "inputTokens": 2,
+    "outputTokens": 2804,
+    "cacheReadTokens": 6905,
+    "cacheWriteTokens": 1075
+   },
+   "at_ms": 45093
+  },
+  {
+   "type": "note",
+   "text": "I have enough to write the report.",
+   "at_ms": 45093
+  }
+ ]
+}
