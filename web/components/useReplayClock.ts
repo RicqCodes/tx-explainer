@@ -53,5 +53,11 @@ export function useReplayClock(duration: number, { autoplay, speed, loopPauseMs 
     setPlaying(false);
   }, [duration]);
 
-  return { elapsed, playing, done, toggle, finish };
+  // Scrubbing pauses, so the run stays where it was put.
+  const seek = useCallback((ms: number) => {
+    setElapsed(Math.max(0, Math.min(ms, duration)));
+    setPlaying(false);
+  }, [duration]);
+
+  return { elapsed, playing, done, toggle, finish, seek };
 }

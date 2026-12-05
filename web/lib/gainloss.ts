@@ -68,8 +68,8 @@ export function figureUsd(v: number): string {
 }
 
 export function keyFigure(report: Report): string {
-  if (report.category === 'failed') return 'No funds moved';
   const real = report.movements.filter((m) => m.label !== GAS_LABEL);
+  if (report.category === 'failed' || real.length === 0) return 'No funds moved';
   if (report.category === 'swap') {
     const biggest = Math.max(0, ...real.filter((m) => m.usd !== null).map((m) => Math.abs(m.usd!)));
     if (biggest > 0) return `${figureUsd(biggest)} swapped`;
@@ -90,8 +90,8 @@ export type KeyStatement = { label: string; value: string; usd: number | null; t
 
 // The one figure shown large next to the headline.
 export function keyStatement(report: Report): KeyStatement {
-  if (report.category === 'failed') return { label: 'Funds moved', value: 'None', usd: null, tone: 'neutral' };
   const real = report.movements.filter((m) => m.label !== GAS_LABEL);
+  if (report.category === 'failed' || real.length === 0) return { label: 'Funds moved', value: 'None', usd: null, tone: 'neutral' };
   if (report.category === 'swap') {
     const biggest = Math.max(0, ...real.filter((m) => m.usd !== null).map((m) => Math.abs(m.usd!)));
     if (biggest > 0) return { label: 'Swapped', value: figureUsd(biggest), usd: biggest, tone: 'neutral' };

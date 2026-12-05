@@ -45,3 +45,8 @@ test('roles split into a short name and a description at the first comma', async
   assert.deepEqual(splitRole("the attacker's main contract, which keeps the profit"), { short: "The attacker's main contract", rest: 'which keeps the profit' });
   assert.deepEqual(splitRole('the trader'), { short: 'The trader', rest: null });
 });
+
+test('a transaction where only gas moved says no funds moved, not a count of zero', () => {
+  const takeover = report('exploit', [mv('0xsender', '-0.01', -20, 'gas fee payer', null, 'ETH')]);
+  assert.deepEqual(keyStatement(takeover), { label: 'Funds moved', value: 'None', usd: null, tone: 'neutral' });
+});

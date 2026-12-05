@@ -2,9 +2,9 @@ import type { Report } from '../../src/agent/report.ts';
 import type { Step } from '../lib/replay.ts';
 import { displayAmount, displayUsd, shortHex } from '../lib/format.ts';
 import { PartyCards } from './PartyCards.tsx';
-import { AnswerTop, MoneySplit } from './AnswerTop.tsx';
+import { FlowMap } from './FlowMap.tsx';
 
-type Props = { report: Report; isVisible: boolean; evidenceId: string | null; steps: Step[] };
+type Props = { report: Report; evidenceId: string | null; steps: Step[] };
 
 export const CATEGORY_TEXT: Record<Report['category'], string> = {
   swap: 'Swap',
@@ -19,7 +19,7 @@ export function CategoryTag({ category }: { category: Report['category'] }) {
   return <span className={`tag cat-${category}`}>{CATEGORY_TEXT[category]}</span>;
 }
 
-function ExactAmounts({ report, evidenceId, steps }: Omit<Props, 'isVisible'>) {
+function ExactAmounts({ report, evidenceId, steps }: Props) {
   const evidence = steps.find((s) => s.id === evidenceId);
   const n = evidence?.kind === 'tool' ? evidence.n : null;
   return (
@@ -46,18 +46,13 @@ function ExactAmounts({ report, evidenceId, steps }: Omit<Props, 'isVisible'>) {
   );
 }
 
-export function ReportView({ report, isVisible, evidenceId, steps }: Props) {
-  if (!isVisible) {
-    return (
-      <aside className="verdict waiting" aria-label="Answer">
-        <p>The answer appears here when the agent finishes.</p>
-      </aside>
-    );
-  }
+export function ReportView({ report, evidenceId, steps }: Props) {
   return (
     <aside className="verdict" aria-label="Answer">
-      <AnswerTop report={report} />
-      <MoneySplit report={report} />
+      <p className="verdict-kicker">The answer</p>
+      <h2 className="headline">{report.headline}</h2>
+
+      <FlowMap report={report} />
 
       <h3>Who gained and who lost</h3>
       <PartyCards report={report} />
@@ -65,7 +60,7 @@ export function ReportView({ report, isVisible, evidenceId, steps }: Props) {
       <div className="verdict-cols">
         <div>
           <h3>The agent’s explanation</h3>
-          <blockquote className="explanation">{report.summary}</blockquote>
+          <p className="explanation">{report.summary}</p>
           <h3>How sure it is</h3>
           <p className="confidence">{report.confidence}</p>
         </div>

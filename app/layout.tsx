@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { Atkinson_Hyperlegible_Next, Martian_Mono, Schibsted_Grotesk } from 'next/font/google';
+import { Instrument_Sans, Martian_Mono, Unbounded } from 'next/font/google';
+import { SiteHeader } from '../web/components/SiteHeader.tsx';
+import { REPO_URL } from '../web/lib/site.ts';
 import './globals.css';
 
-const prose = Atkinson_Hyperlegible_Next({ subsets: ['latin'], variable: '--font-prose', display: 'swap', adjustFontFallback: false });
-const display = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
+const prose = Instrument_Sans({ subsets: ['latin'], variable: '--font-prose', display: 'swap' });
+const display = Unbounded({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 const data = Martian_Mono({ subsets: ['latin'], variable: '--font-data', display: 'swap' });
 
 export const metadata: Metadata = {
@@ -17,12 +19,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${prose.variable} ${data.variable} ${display.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <header className="site">
-          <a href="/" className="wordmark">Tx Explainer</a>
-        </header>
+        <SiteHeader />
         <main id="main">{children}</main>
         <footer className="site">
           <p>Read-only: no keys, no signing, no sending. Chain data from public RPC endpoints, contract ABIs from Sourcify, prices from DefiLlama.</p>
+          <a href={REPO_URL} rel="noopener noreferrer" target="_blank">Source on GitHub</a>
         </footer>
       </body>
     </html>

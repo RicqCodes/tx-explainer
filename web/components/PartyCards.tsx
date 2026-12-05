@@ -16,7 +16,12 @@ export function PartyCards({ report }: { report: Report }) {
   const { rows, unpriced, gas } = partyRows(report);
   return (
     <div className="parties">
-      {rows.length === 0 && unpriced.length === 0 && <p className="parties-none">No money changed hands.</p>}
+      {rows.length === 0 && unpriced.length === 0 && (
+        <p className="parties-none">
+          No money moved in this transaction.
+          {report.suspicious.length > 0 && <span> It can still matter: a transaction can change who controls funds without moving them. See the warning signs below.</span>}
+        </p>
+      )}
       {rows.length > 0 && (
         <ul className="party-grid">
           {rows.map((r, i) => {

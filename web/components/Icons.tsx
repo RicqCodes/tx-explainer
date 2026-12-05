@@ -25,3 +25,13 @@ export function ToolIcon({ name }: { name: string }) {
     </svg>
   );
 }
+
+export const TOOL_SHORT: Record<string, string> = {
+  get_transaction: 'Transaction',
+  get_decoded_logs: 'Events',
+  get_balance_changes: 'Balances',
+  get_call_trace: 'Call trace',
+  get_contract_info: 'Contract',
+  lookup_selector: 'Name lookup',
+  submit_report: 'Report check',
+};

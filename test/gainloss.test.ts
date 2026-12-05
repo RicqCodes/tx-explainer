@@ -44,3 +44,7 @@ test('key figure: biggest party loss or gain, or no funds for a failure', () => 
   assert.equal(keyFigure(report('failed', [])), 'No funds moved');
   assert.equal(keyFigure(report('swap', [mv('0xw', '-1', -100, 'A'), mv('0xw', '1', 100, 'B')])), '$100 swapped');
 });
+
+test('key figure: only gas moved reads as no funds moved', () => {
+  assert.equal(keyFigure(report('exploit', [mv('0xs', '-0.01', -20, 'ETH', 'gas fee payer')])), 'No funds moved');
+});

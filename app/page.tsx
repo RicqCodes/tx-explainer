@@ -1,20 +1,54 @@
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 import { FEATURED, titleFor } from '../web/lib/examples.ts';
-import { keyFigure, partyRows, figureUsd } from '../web/lib/gainloss.ts';
+import { keyFigure, keyStatement, partyRows, figureUsd } from '../web/lib/gainloss.ts';
 import { buildTimeline, type Run } from '../web/lib/replay.ts';
 import { loadReplay, replayNames } from '../web/lib/replays-fs.ts';
+import { splitRole } from '../web/lib/parties.ts';
 import { MiniReplay } from '../web/components/MiniReplay.tsx';
+import { HashAsk } from '../web/components/HashAsk.tsx';
 import { CategoryTag } from '../web/components/ReportView.tsx';
+import { TOOL_FAMILY, ToolIcon } from '../web/components/Icons.tsx';
 
 const DEMO = 'exploit';
-
-type Loaded = readonly [string, Run];
-
 const PREVIEW_PARTIES = 2;
 const MIN_PREVIEW_USD = 1;
+const TRY = [
+  { name: 'exploit', label: 'Euler exploit' },
+  { name: 'liquidation', label: 'Aave liquidation' },
+  { name: 'bybit', label: 'Bybit hack' },
+  { name: 'revert', label: 'A failed swap' },
+];
+const TOOLS = ['get_transaction', 'get_balance_changes', 'get_decoded_logs', 'get_call_trace', 'get_contract_info', 'lookup_selector'];
 
-function previewParties(report: NonNullable<Run['report']>) {
+type Loaded = readonly [string, Run];
+type Report = NonNullable<Run['report']>;
+
+function previewParties(report: Report) {
   return partyRows(report).rows.filter((r) => Math.abs(r.netUsd) >= MIN_PREVIEW_USD).slice(0, PREVIEW_PARTIES);
+}
+
+function ExampleCard({ name, title, blurb, report }: { name: string; title: string; blurb: string; report: Report }) {
+  const key = keyStatement(report);
+  return (
+    <Link href={`/replay/${name}`} className={`card cat-${report.category}`}>
+      <CategoryTag category={report.category} />
+      <span className="card-title">{title}</span>
+      <span className={`card-figure tone-${key.tone}`}>{key.value}<small>{key.label}</small></span>
+      <span className="card-blurb">{blurb}</span>
+      {previewParties(report).length > 0 && (
+        <span className="card-parties">
+          {previewParties(report).map((r) => (
+            <span key={r.address} className={r.netUsd < 0 ? 'loss' : 'gain'} style={{ '--share': r.share } as CSSProperties}>
+              <span className="cp-name">{splitRole(r.name).short}</span>
+              <span className="cp-net">{r.netUsd < 0 ? '−' : '+'}{figureUsd(r.netUsd)}</span>
+            </span>
+          ))}
+        </span>
+      )}
+      <span className="card-go" aria-hidden="true">Watch the replay</span>
+    </Link>
+  );
 }
 
 export default async function Home() {
@@ -24,81 +58,76 @@ export default async function Home() {
   const demo = runs.get(DEMO);
   const featured = FEATURED.filter((e) => runs.has(e.name));
   const others = names.filter((n) => runs.has(n) && !FEATURED.some((e) => e.name === n));
+  const index = [...runs.entries()].map(([name, run]) => ({ name, hash: run.hash }));
 
   return (
     <div className="home">
       <section className="hero">
         <div className="hero-copy">
-          <h1>Explain any Ethereum transaction in plain English.</h1>
+          <h1>Paste a transaction. Watch an agent work out what happened.</h1>
           <p className="lede">
-            Paste a transaction hash. An AI agent reads the blockchain with read-only tools, shows each step it takes, and tells you who
-            gained and who lost. Every number in its answer is checked against the chain.
+            An AI agent reads the Ethereum blockchain with read-only tools, shows every step it takes, and tells you who gained, who lost
+            and how much. Every number in its answer is checked against the chain.
           </p>
-          <form className="ask" aria-describedby="ask-note">
-            <label htmlFor="hash" className="visually-hidden">Transaction hash</label>
-            <input id="hash" name="hash" placeholder="Transaction hash, starting 0x…" disabled spellCheck={false} autoComplete="off" />
-            <button type="submit" disabled>Explain</button>
-          </form>
-          <p id="ask-note" className="fine">Live runs are switched off for now. Try one of the recorded examples below.</p>
+          <HashAsk index={index} examples={TRY.filter((t) => runs.has(t.name))} />
         </div>
         {demo?.report && <MiniReplay name={DEMO} title={titleFor(DEMO)} report={demo.report} timeline={buildTimeline(demo)} />}
       </section>
 
-      <section className="how-it-works" aria-label="How it works">
+      <section id="how" className="how-band" aria-labelledby="how-h">
+        <h2 id="how-h">How it works</h2>
         <ol>
-          <li><span className="hiw-n">1</span><strong>Paste a transaction</strong><span>Any Ethereum transaction hash.</span></li>
-          <li><span className="hiw-n">2</span><strong>The agent investigates</strong><span>It reads the receipt, the event logs, the call trace and the contracts involved, step by step.</span></li>
-          <li><span className="hiw-n">3</span><strong>You get the answer</strong><span>Who gained, who lost and how much, in plain English, with every number checked.</span></li>
+          <li>
+            <span className="hiw-n">1</span>
+            <strong>You paste a transaction</strong>
+            <span>Any Ethereum transaction hash, or an Etherscan link.</span>
+          </li>
+          <li>
+            <span className="hiw-n">2</span>
+            <strong>The agent picks its tools</strong>
+            <span>It decides what to read next and says why, one call at a time.</span>
+            <span className="tool-chips">
+              {TOOLS.map((t) => (
+                <span key={t} className={`tool-chip fam-${TOOL_FAMILY[t]}`}><ToolIcon name={t} />{t}</span>
+              ))}
+            </span>
+          </li>
+          <li>
+            <span className="hiw-n">3</span>
+            <strong>You get a checked answer</strong>
+            <span>Plain English, with every amount matched against the balance changes before it is shown.</span>
+          </li>
         </ol>
       </section>
 
-      <section aria-labelledby="examples-h">
-        <h2 id="examples-h">Examples</h2>
+      <section id="examples" aria-labelledby="examples-h">
+        <div className="section-head">
+          <h2 id="examples-h">Examples</h2>
+          <p className="fine">Real transactions, recorded agent runs. Watching them is free.</p>
+        </div>
         <ul className="cards">
-          {featured.map((e) => {
-            const report = runs.get(e.name)!.report!;
-            return (
-              <li key={e.name}>
-                <Link href={`/replay/${e.name}`} className="card">
-                  <CategoryTag category={report.category} />
-                  <span className="card-title">{e.title}</span>
-                  <span className="card-figure">{keyFigure(report)}</span>
-                  <span className="card-blurb">{e.blurb}</span>
-                  {previewParties(report).length > 0 && (
-                  <span className="card-parties">
-                    {previewParties(report).map((r) => (
-                      <span key={r.address} className={r.netUsd < 0 ? 'loss' : 'gain'}>
-                        <span className="cp-name">{r.name}</span>
-                        <span className="cp-net">{r.netUsd < 0 ? '−' : '+'}{figureUsd(r.netUsd)}</span>
-                      </span>
-                    ))}
-                  </span>
-                  )}
-                </Link>
-              </li>
-            );
-          })}
+          {featured.map((e) => (
+            <li key={e.name}><ExampleCard name={e.name} title={e.title} blurb={e.blurb} report={runs.get(e.name)!.report!} /></li>
+          ))}
         </ul>
-      </section>
-
-      {others.length > 0 && (
-        <section aria-labelledby="more-h">
-          <h2 id="more-h">More examples</h2>
-          <ul className="runs">
+        {others.length > 0 && (
+          <ul className="runs" aria-label="More examples">
             {others.map((n) => {
               const report = runs.get(n)!.report!;
+              const key = keyStatement(report);
               return (
                 <li key={n}>
                   <Link href={`/replay/${n}`}>
+                    <CategoryTag category={report.category} />
                     <span className="run-title">{titleFor(n)}</span>
-                    <span className="run-figure">{keyFigure(report)}</span>
+                    <span className={`run-figure tone-${key.tone}`}>{keyFigure(report)}</span>
                   </Link>
                 </li>
               );
             })}
           </ul>
-        </section>
-      )}
+        )}
+      </section>
     </div>
   );
 }
