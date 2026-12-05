@@ -221,6 +221,25 @@ export const EVAL_CASES: EvalCase[] = [
     ],
   },
   {
+    // Binance, Oct 2026: the attacker's EIP-7702 delegation on the Binance 14 hot wallet ran sweep(to, tokens[])
+    // and moved about $2.5B in 64 assets to one address in a single tx. Found on-chain from reported amounts.
+    name: 'binance-drain',
+    chain: 'ethereum',
+    hash: '0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3',
+    category: 'exploit',
+    mustSay: ['Binance', 'USDT', 'sweep'],
+    mustNotSay: ['harmless', 'routine', 'nothing (suspicious|unusual)'],
+    keyPoints: [
+      "An outside address called sweep on the Binance 14 hot wallet, which ran code it had not approved, not a normal withdrawal",
+      'About 1.62B USDT and 167,464 ETH, plus dozens of other tokens, left the wallet for one receiving address',
+      'About $2.5B moved in this one transaction, part of the October 2026 Binance hack',
+    ],
+    movements: [
+      { address: '0x28c6c06298d514db089934071355e5743bf21d60', token_address: '0xdac17f958d2ee523a2206206994597c13d831ec7', amount: '-1615409498.97324', tolerancePct: 1 },
+      { address: '0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c', token_address: null, amount: '167464.247856558836135296', tolerancePct: 1 },
+    ],
+  },
+  {
     // UwU Lend, Jun 2024: oracle read spot prices from Curve pools; the first of three attack txs (~$19.4M total).
     name: 'uwu-lend',
     chain: 'ethereum',

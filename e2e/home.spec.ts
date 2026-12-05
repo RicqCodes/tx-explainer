@@ -1,4 +1,4 @@
-import { test, expect } from './fixtures';
+import { test, expect, REPLAYS } from './fixtures';
 
 test.describe('home', () => {
   test('renders with no console errors or failed requests', async ({ page, problems }) => {
@@ -46,8 +46,8 @@ test.describe('home', () => {
   test('every example card and list link opens a replay with an h1', async ({ page }) => {
     await page.goto('/');
     const hrefs = await page.locator('#examples a[href^="/replay/"]').evaluateAll((els) => els.map((e) => e.getAttribute('href')!));
-    expect(hrefs.length).toBe(14);
-    expect(new Set(hrefs).size).toBe(14);
+    expect(hrefs.length).toBe(REPLAYS.length);
+    expect(new Set(hrefs).size).toBe(REPLAYS.length);
     for (const href of hrefs) {
       const res = await page.goto(href);
       expect(res?.status(), href).toBe(200);

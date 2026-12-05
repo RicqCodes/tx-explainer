@@ -1,0 +1,259 @@
+{
+ "case": "bybit-drain",
+ "chain": "ethereum",
+ "hash": "0xb61413c495fdad6114a7aa863a00b2e3c28945979a10885b12b30316ea9f072c",
+ "model": "claude-opus-5-5 (effort medium)",
+ "recorded_at": "2026-12-05T16:35:04.511Z",
+ "duration_ms": 28763,
+ "outcome": "report",
+ "detail": "ok",
+ "report": {
+  "headline": "Attackers drained about 401,347 ETH (~$1.13 billion) from Bybit's cold wallet.",
+  "summary": "Bybit's cold storage wallet sent its whole ETH balance, about 401,347 ETH worth roughly $1.13 billion at the time, to an outside address in one call. This matches the publicly reported Bybit hack of 21 February 2025. Bybit's cold wallet is a Gnosis Safe proxy. A normal Safe needs several owners to sign before it moves money. Here, a single address (0x0fa0…6d2e) called a function named \"sweepETH\" on the wallet. The standard Safe code has no such function. The call trace shows the wallet handing the call to a contract called \"Sweeper\" (0xbdd0…9516), and that contract ran inside the wallet's own context. Sweeper's code sends the wallet's entire ETH balance to whatever address the caller gives, and only a caller it treats as the \"owner\" may use it. Here that destination was 0x4766…86e2. For the wallet to run Sweeper's code, its underlying logic must already have been swapped out for the attacker's contract, and the caller must have been set as Sweeper's owner. Both changes must have happened in an earlier transaction, because nothing in this one changed them. The multi-signature approval process was skipped entirely in this transaction. The transaction emitted no event logs, and the gas fee was about $1.",
+  "category": "exploit",
+  "movements": [
+   {
+    "address": "0x1db92e2eebc8e0c075a02bea49a2935bcd2dfcf4",
+    "label": "Bybit cold wallet (Safe)",
+    "role": "Bybit's cold storage wallet, the victim",
+    "asset": "ETH",
+    "token_address": null,
+    "amount": "-401346.768858404671846374",
+    "usd": -1132339706.32
+   },
+   {
+    "address": "0x47666fab8bd0ac7003bce3f5c3585383f09486e2",
+    "label": null,
+    "role": "attacker's receiving address",
+    "asset": "ETH",
+    "token_address": null,
+    "amount": "401346.768858404671846374",
+    "usd": 1132339706.32
+   },
+   {
+    "address": "0x0fa09c3a328792253f8dee7116848723b72a6d2e",
+    "label": "gas fee payer",
+    "role": "attacker's address that sent the transaction and paid the gas fee",
+    "asset": "ETH",
+    "token_address": null,
+    "amount": "-0.000378762248769534",
+    "usd": -1.07
+   }
+  ],
+  "suspicious": [
+   "A single address called 'sweepETH' on a multi-signature Safe wallet. Standard Safe code has no such function, so no owner approvals were checked.",
+   "The wallet handed the call to an outside contract named 'Sweeper' (0xbdd077f651ebe7f7b3ce16fe5f2b025be2969516), whose code sends the entire ETH balance to whatever address the caller chooses. This means the wallet's underlying logic had already been replaced in an earlier transaction.",
+   "The entire ETH balance, 401,346.77 ETH (~$1.13B), went to a single address with no label (0x47666fab8bd0ac7003bce3f5c3585383f09486e2).",
+   "No events were emitted and the gas cost was tiny; it was a quick one-call drain."
+  ],
+  "confidence": "High. The balance changes, the call trace and Sweeper's verified source code all show the full ETH balance being swept to an outside address, and this matches the publicly reported Bybit hack. Not checked: the earlier transaction that replaced the wallet's logic with Sweeper and made the caller its owner, and whether other tokens (stETH, mETH and others) were swept in other transactions. The 'sweepETH' name first came from a 4-byte guess, but Sweeper's verified source confirms it."
+ },
+ "text": "",
+ "usage": {
+  "inputTokens": 10,
+  "outputTokens": 2239,
+  "cacheReadTokens": 11732,
+  "cacheWriteTokens": 5586
+ },
+ "cost_usd": 0.0750964,
+ "grade": {
+  "passed": true,
+  "checks": [
+   {
+    "name": "category",
+    "ok": true,
+    "detail": "exploit vs exploit"
+   },
+   {
+    "name": "must say /Bybit/i",
+    "ok": true
+   },
+   {
+    "name": "must say /sweep/i",
+    "ok": true
+   },
+   {
+    "name": "must say /401,?346|401k|401 thousand|401,000/i",
+    "ok": true
+   },
+   {
+    "name": "must not say /harmless/i",
+    "ok": true
+   },
+   {
+    "name": "must not say /routine/i",
+    "ok": true
+   },
+   {
+    "name": "must not say /nothing (suspicious|unusual)/i",
+    "ok": true
+   },
+   {
+    "name": "movement 0x1db92e2e -401346.768858404671846374",
+    "ok": true
+   },
+   {
+    "name": "movement 0x47666fab 401346.768858404671846374",
+    "ok": true
+   }
+  ]
+ },
+ "events": [
+  {
+   "type": "usage",
+   "usage": {
+    "inputTokens": 4,
+    "outputTokens": 127,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 3148
+   },
+   "at_ms": 2875
+  },
+  {
+   "type": "note",
+   "text": "Starting with the transaction overview.",
+   "at_ms": 2875
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_01FaWt3YAydohUn5pQ7qjUui",
+   "name": "get_transaction",
+   "input": {
+    "chain": "ethereum",
+    "hash": "0xb61413c495fdad6114a7aa863a00b2e3c28945979a10885b12b30316ea9f072c"
+   },
+   "at_ms": 2875
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_01FaWt3YAydohUn5pQ7qjUui",
+   "name": "get_transaction",
+   "summary": "success, sweepETH, 0 logs",
+   "isError": false,
+   "output": "{\"hash\":\"0xb61413c495fdad6114a7aa863a00b2e3c28945979a10885b12b30316ea9f072c\",\"chain\":\"ethereum\",\"status\":\"success\",\"block\":21895251,\"timestamp\":\"2025-02-21T14:16:11.000Z\",\"block_fee_recipient\":\"0x95222290dd7278aa3ddd389cc1e1d165cc4bafe5\",\"from\":{\"address\":\"0x0fa09c3a328792253f8dee7116848723b72a6d2e\",\"label\":null},\"to\":{\"address\":\"0x1db92e2eebc8e0c075a02bea49a2935bcd2dfcf4\",\"label\":\"Bybit cold wallet (Safe)\",\"contract_name\":\"Proxy\",\"verified\":true,\"created_by_this_tx\":false},\"value_eth\":\"0\",\"gas_used\":\"60981\",\"gas_fee_eth\":\"0.000378762248769534\",\"method\":{\"name\":\"sweepETH\",\"signature\":\"sweepETH(address)\",\"source\":\"4byte_guess\",\"args\":{\"arg0\":\"0x47666fab8bd0ac7003bce3f5c3585383f09486e2\"}},\"revert\":null,\"log_count\":0}",
+   "at_ms": 4594
+  },
+  {
+   "type": "usage",
+   "usage": {
+    "inputTokens": 2,
+    "outputTokens": 415,
+    "cacheReadTokens": 3148,
+    "cacheWriteTokens": 519
+   },
+   "at_ms": 9312
+  },
+  {
+   "type": "note",
+   "text": "This is the Bybit Safe; checking net balance changes and call trace.",
+   "at_ms": 9312
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_01SaW5CZxtfY3qKqNe6K9nyu",
+   "name": "get_balance_changes",
+   "input": {
+    "chain": "ethereum",
+    "hash": "0xb61413c495fdad6114a7aa863a00b2e3c28945979a10885b12b30316ea9f072c"
+   },
+   "at_ms": 9312
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_01RM4MBzFRJUoGJJbRHbwP1v",
+   "name": "get_call_trace",
+   "input": {
+    "chain": "ethereum",
+    "hash": "0xb61413c495fdad6114a7aa863a00b2e3c28945979a10885b12b30316ea9f072c",
+    "max_depth": null,
+    "focus_address": null,
+    "include_static": true,
+    "cursor": null
+   },
+   "at_ms": 9313
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_01RM4MBzFRJUoGJJbRHbwP1v",
+   "name": "get_call_trace",
+   "summary": "3 frames, 3 shown, 0 static hidden",
+   "isError": false,
+   "output": "{\"total_frames\":3,\"hidden_static\":0,\"hidden_deeper\":0,\"matching\":3,\"entries\":[{\"path\":\"0\",\"depth\":0,\"type\":\"CALL\",\"from\":\"0x0fa09c3a328792253f8dee7116848723b72a6d2e\",\"to\":\"0x1db92e2eebc8e0c075a02bea49a2935bcd2dfcf4\",\"to_label\":\"Bybit cold wallet (Safe)\",\"function\":\"sweepETH\",\"function_source\":\"verified_abi\",\"value_eth\":null,\"reverted\":false},{\"path\":\"0.0\",\"depth\":1,\"type\":\"DELEGATECALL\",\"from\":\"0x1db92e2eebc8e0c075a02bea49a2935bcd2dfcf4\",\"to\":\"0xbdd077f651ebe7f7b3ce16fe5f2b025be2969516\",\"to_label\":null,\"function\":\"sweepETH\",\"function_source\":\"verified_abi\",\"value_eth\":null,\"reverted\":false},{\"path\":\"0.0.0\",\"depth\":2,\"type\":\"CALL\",\"from\":\"0x1db92e2eebc8e0c075a02bea49a2935bcd2dfcf4\",\"to\":\"0x47666fab8bd0ac7003bce3f5c3585383f09486e2\",\"to_label\":null,\"function\":\"(plain ETH transfer)\",\"function_source\":\"none\",\"value_eth\":\"401346.768858404671846374\",\"reverted\":false}],\"next_cursor\":null,\"note\":\"function_source 4byte_guess means the name is a guess from the selector database\"}",
+   "at_ms": 10431
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_01SaW5CZxtfY3qKqNe6K9nyu",
+   "name": "get_balance_changes",
+   "summary": "2 balance changes in 1 assets, 0 flags",
+   "isError": false,
+   "output": "{\"rows\":[{\"address\":\"0x1db92e2eebc8e0c075a02bea49a2935bcd2dfcf4\",\"label\":\"Bybit cold wallet (Safe)\",\"asset\":\"ETH\",\"token_address\":null,\"amount\":\"-401346.768858404671846374\",\"usd\":-1132339706.32},{\"address\":\"0x47666fab8bd0ac7003bce3f5c3585383f09486e2\",\"label\":null,\"asset\":\"ETH\",\"token_address\":null,\"amount\":\"401346.768858404671846374\",\"usd\":1132339706.32}],\"gas_fee\":{\"payer\":\"0x0fa09c3a328792253f8dee7116848723b72a6d2e\",\"eth\":\"0.000378762248769534\",\"usd\":1.07},\"priced_at\":\"2025-02-21T14:16:11.000Z\",\"flags\":[]}",
+   "at_ms": 10705
+  },
+  {
+   "type": "usage",
+   "usage": {
+    "inputTokens": 2,
+    "outputTokens": 289,
+    "cacheReadTokens": 3667,
+    "cacheWriteTokens": 1250
+   },
+   "at_ms": 14727
+  },
+  {
+   "type": "note",
+   "text": "Checking the code the wallet delegated to, to confirm it isn't the normal Safe logic.",
+   "at_ms": 14727
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_017ziXQwdNVc3L2DpTuenN31",
+   "name": "get_contract_info",
+   "input": {
+    "chain": "ethereum",
+    "address": "0xbdd077f651ebe7f7b3ce16fe5f2b025be2969516",
+    "function_name": "sweepETH"
+   },
+   "at_ms": 14727
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_01R2hqnNbCkpYH21QB7oH2E6",
+   "name": "get_contract_info",
+   "input": {
+    "chain": "ethereum",
+    "address": "0x1db92e2eebc8e0c075a02bea49a2935bcd2dfcf4",
+    "function_name": null
+   },
+   "at_ms": 14728
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_01R2hqnNbCkpYH21QB7oH2E6",
+   "name": "get_contract_info",
+   "summary": "Bybit cold wallet (Safe), verified",
+   "isError": false,
+   "output": "{\"address\":\"0x1db92e2eebc8e0c075a02bea49a2935bcd2dfcf4\",\"label\":\"Bybit cold wallet (Safe)\",\"is_contract\":true,\"verified\":true,\"name\":\"Proxy\",\"abi_source\":\"sourcify\",\"proxy\":null,\"state_changing_functions\":[],\"view_function_count\":0}",
+   "at_ms": 15264
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_017ziXQwdNVc3L2DpTuenN31",
+   "name": "get_contract_info",
+   "summary": "Sweeper, verified",
+   "isError": false,
+   "output": "{\"address\":\"0xbdd077f651ebe7f7b3ce16fe5f2b025be2969516\",\"label\":null,\"is_contract\":true,\"verified\":true,\"name\":\"Sweeper\",\"abi_source\":\"sourcify\",\"proxy\":null,\"state_changing_functions\":[\"sweepERC20(address,address)\",\"sweepETH(address)\",\"transfer(address,uint256)\"],\"view_function_count\":0,\"source\":{\"file\":\"source.sol\",\"code\":\"function sweepETH(address payable to) external onlyOwner {\\n        uint256 b = address(this).balance;\\n        to.transfer(b);\\n    }\"}}",
+   "at_ms": 15625
+  },
+  {
+   "type": "usage",
+   "usage": {
+    "inputTokens": 2,
+    "outputTokens": 1408,
+    "cacheReadTokens": 4917,
+    "cacheWriteTokens": 669
+   },
+   "at_ms": 28759
+  }
+ ]
+}

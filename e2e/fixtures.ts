@@ -1,9 +1,11 @@
+import { readdirSync } from 'node:fs';
 import { test as base, expect, type Page } from '@playwright/test';
 
-export const REPLAYS = [
-  'swap', 'liquidation', 'exploit', 'revert', 'liquidation-x3', 'revert-v4', 'bot-swap',
-  'nomad', 'curve-peth', 'beanstalk', 'bybit', 'plain-transfer', 'v2-multihop', 'nft-purchase',
-] as const;
+// Every published replay, so new examples are tested without editing this list.
+export const REPLAYS: readonly string[] = readdirSync(new URL('../web/replays/', import.meta.url))
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => f.replace(/\.json$/, ''))
+  .sort();
 
 export const EULER_HASH = '0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d';
 
