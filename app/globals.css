@@ -82,6 +82,16 @@ footer.site p { max-width: 62ch; margin: 0; }
 .tag.cat-other, .cat-other { --cat: var(--f-decode); }
 .tag.cat-failed, .cat-failed { --cat: var(--muted); }
 
+/* Chain tags */
+.tags { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 0; }
+.chain-tag { --chain: var(--muted); display: inline-flex; align-items: center; font-size: 0.74rem; font-weight: 700; color: var(--ink); border: 1px solid color-mix(in srgb, var(--chain) 55%, var(--line)); background: color-mix(in srgb, var(--chain) 14%, transparent); border-radius: 999px; padding: 0.05rem 0.55rem; white-space: nowrap; }
+.chain-ethereum { --chain: #8a92ff; }
+.chain-bsc { --chain: #f3ba2f; }
+.chain-base { --chain: #3b6cff; }
+.chain-arbitrum { --chain: #28a0f0; }
+.chain-optimism { --chain: #ff3b3b; }
+.chain-polygon { --chain: #8247e5; }
+
 /* Tool families */
 .fam-read { --fam: var(--f-read); }
 .fam-decode { --fam: var(--f-decode); }
@@ -152,12 +162,12 @@ footer.site p { max-width: 62ch; margin: 0; }
 .card:hover .card-go, .card:focus-visible .card-go { opacity: 1; transform: none; }
 
 .runs { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.5rem; }
-.runs a { display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 1rem; padding: 0.85rem 1.1rem; color: var(--ink); text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-sm); transition: border-color 0.15s, background 0.15s; }
+.runs a { display: grid; grid-template-columns: 13rem minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 1rem; padding: 0.85rem 1.1rem; color: var(--ink); text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-sm); transition: border-color 0.15s, background 0.15s; }
 .runs a:hover { border-color: var(--muted); background: var(--panel-2); }
 .run-title { font-weight: 600; }
 .run-figure { font-weight: 700; white-space: nowrap; }
 .run-figure.tone-neutral { color: var(--muted); }
-@media (max-width: 40rem) { .runs a { grid-template-columns: 1fr auto; } .runs a .tag { grid-column: 1 / -1; } }
+@media (max-width: 40rem) { .runs a { grid-template-columns: 1fr auto; } .runs a .tags { grid-column: 1 / -1; } }
 
 /* Replay */
 .replay { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-block: 1.75rem 1rem; }

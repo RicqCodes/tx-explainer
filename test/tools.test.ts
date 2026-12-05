@@ -55,7 +55,7 @@ test('swap: logs filter by event and address', async () => {
 test('swap: balance changes net to sender sold TRIA for USDT', async () => {
   const out = await getBalanceChanges(ctxFor('swap'), CASES.swap);
   assert.ok(!('error' in out));
-  const mine = out.rows.filter((r) => r.address === SENDER).map((r) => [r.asset, r.amount]);
+  const mine = out.rows.filter((r) => r.address === SENDER).map((r) => [r.asset, r.amount]).sort();
   assert.deepEqual(mine, [['TRIA', '-106358'], ['USDT', '282.770408']]);
   assert.equal(out.gas_fee.payer, SENDER);
   assert.equal(out.gas_fee.eth, '0.000193681594004368');

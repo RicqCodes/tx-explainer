@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Player } from '../../../web/components/Player.tsx';
+import { chainOrDefault } from '../../../src/chain/config.ts';
 import { titleFor } from '../../../web/lib/examples.ts';
 import { buildTimeline, evidenceStepId } from '../../../web/lib/replay.ts';
 import { loadReplay, replayNames } from '../../../web/lib/replays-fs.ts';
@@ -26,6 +27,7 @@ export default async function ReplayPage({ params }: Params) {
   return (
     <Player
       title={titleFor(name)}
+      chain={chainOrDefault(run.chain)}
       hash={run.hash}
       model={run.model}
       recordedAt={run.recorded_at}

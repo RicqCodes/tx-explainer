@@ -16,6 +16,8 @@ export class RpcError extends Error {
 // Pruned nodes answer null for old txs and blocks instead of an error.
 const NULL_MAY_BE_PRUNED = new Set(['eth_getTransactionByHash', 'eth_getTransactionReceipt', 'eth_getBlockByNumber']);
 const HISTORY_MISSING = /pruned|archive|missing trie node|header not found|history/i;
+// Free endpoints throttle bursts; the next endpoint usually still answers.
+const RATE_LIMITED = /rate limit|too many requests|no available upstream/i;
 
 async function callOnce<T>(fetcher: Fetcher, url: string, method: string, params: unknown[]): Promise<T> {
   // Fixed id keeps request keys stable for fixture replay.
@@ -37,7 +39,7 @@ export function makeRpc(fetcher: Fetcher, urls: string | readonly string[]): Rpc
         return result;
       } catch (err) {
         lastError = err;
-        if (!(err instanceof RpcError) || !HISTORY_MISSING.test(err.message)) throw err;
+        if (!(err instanceof RpcError) || !(HISTORY_MISSING.test(err.message) || RATE_LIMITED.test(err.message))) throw err;
       }
     }
     if (lastError) throw lastError;

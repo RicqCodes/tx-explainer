@@ -11,7 +11,7 @@ const data = Martian_Mono({ subsets: ['latin'], variable: '--font-data', display
 
 export const metadata: Metadata = {
   title: 'Tx Explainer',
-  description: 'An agent that investigates an Ethereum transaction with read-only tools and explains what happened in plain English.',
+  description: 'An agent that investigates a blockchain transaction with read-only tools and explains what happened in plain English. Ethereum, BNB Chain, Base, Arbitrum, Optimism and Polygon.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

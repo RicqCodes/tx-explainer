@@ -34,3 +34,17 @@ test('null stays null when every endpoint says so, and for methods where null is
   assert.equal(await makeRpc(fetcher, ['https://a', 'https://b'])('eth_call', []), null);
   assert.deepEqual(hits, ['https://a']);
 });
+
+test('a rate-limited endpoint falls through to the next one', async () => {
+  const limited = { status: 200, json: { jsonrpc: '2.0', id: 1, error: { code: 35, message: 'You reached Public endpoint rate limit, please upgrade to paid plan' } } };
+  const hits: string[] = [];
+  const fetcher: Fetcher = async (req) => (hits.push(req.url), req.url === 'https://a' ? limited : good);
+  assert.equal(await makeRpc(fetcher, ['https://a', 'https://b'])('eth_getTransactionReceipt', ['0x1']), '0xabc');
+  assert.deepEqual(hits, ['https://a', 'https://b']);
+});
+
+test('an endpoint with no upstream for old data falls through to the next one', async () => {
+  const none = { status: 200, json: { jsonrpc: '2.0', id: 1, error: { code: -32603, message: 'no available upstreams' } } };
+  const fetcher: Fetcher = async (req) => (req.url === 'https://a' ? none : good);
+  assert.equal(await makeRpc(fetcher, ['https://a', 'https://b'])('eth_getTransactionReceipt', ['0x1']), '0xabc');
+});

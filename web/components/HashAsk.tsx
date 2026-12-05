@@ -34,7 +34,7 @@ export function HashAsk({ index, examples }: Props) {
   return (
     <div className="ask-wrap">
       <form className="ask" onSubmit={onSubmit} noValidate>
-        <label htmlFor="hash" className="visually-hidden">Transaction hash or Etherscan link</label>
+        <label htmlFor="hash" className="visually-hidden">Transaction hash or block explorer link</label>
         <span className="ask-prompt" aria-hidden="true">tx</span>
         <input
           id="hash"

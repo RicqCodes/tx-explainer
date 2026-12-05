@@ -17,3 +17,10 @@ export async function fetchPrices(fetcher: Fetcher, prefix: string, tokens: read
     .map(([k, v]) => [k.slice(prefix.length + 1).toLowerCase(), v.price as number] as const);
   return new Map(entries);
 }
+
+// DefiLlama sometimes has no history for a chain's wrapped native token; the coin itself usually has.
+export async function nativePriceFallback(fetcher: Fetcher, coingeckoIds: readonly string[], timestamp: number): Promise<number | null> {
+  if (coingeckoIds.length === 0) return null;
+  const prices = await fetchPrices(fetcher, 'coingecko', coingeckoIds, timestamp).catch(() => new Map<string, number>());
+  return coingeckoIds.map((id) => prices.get(id.toLowerCase())).find((p) => p !== undefined) ?? null;
+}

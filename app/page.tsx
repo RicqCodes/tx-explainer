@@ -9,6 +9,8 @@ import { MiniReplay } from '../web/components/MiniReplay.tsx';
 import { HashAsk } from '../web/components/HashAsk.tsx';
 import { CategoryTag } from '../web/components/ReportView.tsx';
 import { TOOL_FAMILY, ToolIcon } from '../web/components/Icons.tsx';
+import { ChainTag } from '../web/components/ChainTag.tsx';
+import { chainOrDefault, type ChainName } from '../src/chain/config.ts';
 
 const DEMO = 'exploit';
 const PREVIEW_PARTIES = 2;
@@ -28,11 +30,11 @@ function previewParties(report: Report) {
   return partyRows(report).rows.filter((r) => Math.abs(r.netUsd) >= MIN_PREVIEW_USD).slice(0, PREVIEW_PARTIES);
 }
 
-function ExampleCard({ name, title, blurb, report }: { name: string; title: string; blurb: string; report: Report }) {
+function ExampleCard({ name, title, blurb, report, chain }: { name: string; title: string; blurb: string; report: Report; chain: ChainName }) {
   const key = keyStatement(report);
   return (
     <Link href={`/replay/${name}`} className={`card cat-${report.category}`}>
-      <CategoryTag category={report.category} />
+      <span className="tags"><CategoryTag category={report.category} /><ChainTag chain={chain} /></span>
       <span className="card-title">{title}</span>
       <span className={`card-figure tone-${key.tone}`}>{key.value}<small>{key.label}</small></span>
       <span className="card-blurb">{blurb}</span>
@@ -66,7 +68,7 @@ export default async function Home() {
         <div className="hero-copy">
           <h1>Paste a transaction. Watch an agent work out what happened.</h1>
           <p className="lede">
-            An AI agent reads the Ethereum blockchain with read-only tools, shows every step it takes, and tells you who gained, who lost
+            An AI agent reads Ethereum, BNB Chain, Base, Arbitrum, Optimism and Polygon with read-only tools, shows every step it takes, and tells you who gained, who lost
             and how much. Every number in its answer is checked against the chain.
           </p>
           <HashAsk index={index} examples={TRY.filter((t) => runs.has(t.name))} />
@@ -80,7 +82,7 @@ export default async function Home() {
           <li>
             <span className="hiw-n">1</span>
             <strong>You paste a transaction</strong>
-            <span>Any Ethereum transaction hash, or an Etherscan link.</span>
+            <span>A transaction hash from any of six chains, or a block explorer link.</span>
           </li>
           <li>
             <span className="hiw-n">2</span>
@@ -107,7 +109,7 @@ export default async function Home() {
         </div>
         <ul className="cards">
           {featured.map((e) => (
-            <li key={e.name}><ExampleCard name={e.name} title={e.title} blurb={e.blurb} report={runs.get(e.name)!.report!} /></li>
+            <li key={e.name}><ExampleCard name={e.name} title={e.title} blurb={e.blurb} report={runs.get(e.name)!.report!} chain={chainOrDefault(runs.get(e.name)!.chain)} /></li>
           ))}
         </ul>
         {others.length > 0 && (
@@ -118,7 +120,7 @@ export default async function Home() {
               return (
                 <li key={n}>
                   <Link href={`/replay/${n}`}>
-                    <CategoryTag category={report.category} />
+                    <span className="tags"><CategoryTag category={report.category} /><ChainTag chain={chainOrDefault(runs.get(n)!.chain)} /></span>
                     <span className="run-title">{titleFor(n)}</span>
                     <span className={`run-figure tone-${key.tone}`}>{keyFigure(report)}</span>
                   </Link>

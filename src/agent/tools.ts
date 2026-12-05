@@ -66,7 +66,7 @@ export const TOOLS: readonly Spec<z.ZodType>[] = [
   }),
   spec({
     name: 'get_balance_changes',
-    description: 'Net balance change per address per asset (ETH and ERC-20) with USD at block time, plus the gas fee. Use this before reading individual hops.',
+    description: 'Net balance change per address per asset (native coin and ERC-20) with USD at block time, plus the gas fee. Use this before reading individual hops.',
     schema: z.strictObject({ chain, hash }),
     run: (ctx, i) => (requireHash(i.hash), getBalanceChanges(ctx, i.hash)),
     summarize: (o) => {

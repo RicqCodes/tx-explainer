@@ -1,10 +1,11 @@
 import { formatEther, toEventSelector } from 'viem';
 import { netMovements, NATIVE, type Movement } from '../balances/net.ts';
-import { fetchPrices } from '../chain/prices.ts';
+import { fetchPrices, nativePriceFallback } from '../chain/prices.ts';
 import type { RpcLog } from '../chain/types.ts';
 import { scaleAmount, toUsd } from '../decode/amounts.ts';
-import { canonicalTokenFor, labelFor } from '../labels/index.ts';
+import { canonicalTokenFor, isCanonicalToken, labelFor } from '../labels/index.ts';
 import type { ToolContext } from './context.ts';
+import type { ChainName } from '../chain/config.ts';
 import { fetchTxBundle } from './fetch-tx.ts';
 import { fetchTrace } from './fetch-trace.ts';
 import { nativeMovesFromTrace } from '../trace/eth-moves.ts';
@@ -53,6 +54,19 @@ export function movementsFromLogs(logs: readonly RpcLog[], wrappedNative: string
   return { movements, flags: [...flags] };
 }
 
+type Row = { usd: number | null };
+const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000';
+
+// Some chains (Polygon) report the zero address as fee recipient; it is mints and burns, not a builder.
+export function rowLabel(chain: ChainName, address: string, feeRecipient: string): string | null {
+  return labelFor(chain, address) ?? (address === feeRecipient && address !== ZERO_ADDRESS ? 'block fee recipient (builder)' : null);
+}
+
+// Biggest movements first: the agent loop caps tool output, so small rows are the ones cut.
+export function byValue<T extends Row>(rows: readonly T[]): T[] {
+  return [...rows].sort((a, b) => (a.usd === null ? 1 : 0) - (b.usd === null ? 1 : 0) || Math.abs(b.usd ?? 0) - Math.abs(a.usd ?? 0));
+}
+
 export async function getBalanceChanges(ctx: ToolContext, hash: string) {
   const bundle = await fetchTxBundle(ctx, hash);
   if (!bundle) return { error: `Transaction ${hash} not found on ${ctx.chain}` };
@@ -75,16 +89,16 @@ export async function getBalanceChanges(ctx: ToolContext, hash: string) {
   const prices = await fetchPrices(ctx.fetcher, ctx.config.llamaPrefix, [...tokens, wrapped], timestamp).catch(() => new Map<string, number>());
   const blobFee = receipt.blobGasUsed && receipt.blobGasPrice ? BigInt(receipt.blobGasUsed) * BigInt(receipt.blobGasPrice) : 0n;
   const fee = BigInt(receipt.gasUsed) * BigInt(receipt.effectiveGasPrice) + blobFee;
-  const nativePrice = prices.get(wrapped) ?? null;
+  const nativePrice = prices.get(wrapped) ?? await nativePriceFallback(ctx.fetcher, ctx.config.nativeCoingeckoIds, timestamp);
 
   const rows = deltas.map((d) => {
     const meta = d.asset === NATIVE ? null : metas.get(d.asset);
     const decimals = d.asset === NATIVE ? 18 : meta?.decimals != null && meta.decimals <= MAX_SANE_DECIMALS ? meta.decimals : null;
     const amount = decimals === null ? d.delta.toString() : scaleAmount(d.delta, decimals);
-    const price = d.asset === NATIVE ? nativePrice : prices.get(d.asset) ?? null;
+    const price = d.asset === NATIVE || d.asset === wrapped ? prices.get(wrapped) ?? nativePrice : prices.get(d.asset) ?? null;
     return {
       address: d.address,
-      label: labelFor(ctx.chain, d.address) ?? (d.address === feeRecipient ? 'block fee recipient (builder)' : null),
+      label: rowLabel(ctx.chain, d.address, feeRecipient),
       asset: d.asset === NATIVE ? ctx.config.nativeSymbol : meta?.symbol ?? 'UNKNOWN',
       token_address: d.asset === NATIVE ? null : d.asset,
       amount: decimals === null ? `${amount} (unscaled, decimals unknown)` : amount,
@@ -95,17 +109,17 @@ export async function getBalanceChanges(ctx: ToolContext, hash: string) {
   const flags = [
     ...fromLogs.flags,
     ...(success ? [] : ['Transaction reverted: no balances changed except the gas fee.']),
-    ...(success && !trace ? ['Call trace unavailable: native ETH moved inside contract calls is not counted.'] : []),
-    ...(success && !trace && !tx.to && value > 0n ? ['Contract creation with ETH value: not counted without the call trace.'] : []),
+    ...(success && !trace ? [`Call trace unavailable: native ${ctx.config.nativeSymbol} moved inside contract calls is not counted.`] : []),
+    ...(success && !trace && !tx.to && value > 0n ? [`Contract creation with ${ctx.config.nativeSymbol} value: not counted without the call trace.`] : []),
     ...rows.flatMap((r) => {
       const canonical = r.token_address ? canonicalTokenFor(ctx.chain, r.asset) : null;
-      return canonical && canonical !== r.token_address ? [`${r.asset} at ${r.token_address} is not the canonical ${r.asset} (${canonical}); possibly a lookalike token.`] : [];
+      return canonical && canonical !== r.token_address && !isCanonicalToken(ctx.chain, r.token_address!) ? [`${r.asset} at ${r.token_address} is not the canonical ${r.asset} (${canonical}); possibly a lookalike token.`] : [];
     }),
     ...rows.filter((r) => r.usd === null && !r.amount.includes('unscaled')).map((r) => `No price found for ${r.asset} (${r.token_address ?? 'native'}).`),
   ];
 
   return {
-    rows,
+    rows: byValue(rows),
     gas_fee: { payer: tx.from.toLowerCase(), eth: formatEther(fee), usd: toUsd(formatEther(fee), nativePrice) },
     priced_at: new Date(timestamp * 1000).toISOString(),
     flags: [...new Set(flags)],

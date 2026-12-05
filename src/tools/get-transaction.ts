@@ -4,6 +4,7 @@ import type { Plain } from '../decode/format.ts';
 import { decodeRevert, type DecodedRevert } from '../decode/revert.ts';
 import { decodeRouterCommands } from '../decode/universal-router.ts';
 import { labelFor } from '../labels/index.ts';
+import { delegationTarget } from '../chain/delegation.ts';
 import type { ToolContext } from './context.ts';
 import { fetchTxBundle } from './fetch-tx.ts';
 import { fetchTrace } from './fetch-trace.ts';
@@ -18,6 +19,9 @@ export async function getTransaction(ctx: ToolContext, hash: string) {
   const contract = tx.to ? await ctx.abiOf(tx.to) : null;
   const selectorLookup = (sel: string) => ctx.lookup(sel, 'function');
   const call = tx.to ? await decodeCall(tx.input, contract?.abi ?? null, selectorLookup) : null;
+  // Code at this block, so a wallet that delegated to a contract (EIP-7702) shows what it ran.
+  const toCode = tx.to ? await ctx.rpc<string>('eth_getCode', [tx.to.toLowerCase(), receipt.blockNumber]).catch(() => null) : null;
+  const delegate = toCode ? delegationTarget(toCode) : null;
   const gasUsed = BigInt(receipt.gasUsed);
   const fee = gasUsed * BigInt(receipt.effectiveGasPrice);
 
@@ -35,6 +39,10 @@ export async function getTransaction(ctx: ToolContext, hash: string) {
       contract_name: contract?.name ?? null,
       verified: Boolean(contract),
       created_by_this_tx: !tx.to,
+      ...(delegate && {
+        delegated_to: { address: delegate, label: labelFor(ctx.chain, delegate) },
+        note: 'A wallet (EOA), not a contract, running code delegated to another contract (EIP-7702). Calls to it run that contract with the wallet\'s own funds. Check whether the wallet owner set this up.',
+      }),
     } : null,
     value_eth: formatEther(BigInt(tx.value)),
     gas_used: gasUsed.toString(),

@@ -4,6 +4,7 @@ import { readProxy } from '../chain/proxy.ts';
 import { cleanText } from '../decode/format.ts';
 import { extractFunction } from '../decode/source.ts';
 import { labelFor } from '../labels/index.ts';
+import { delegationTarget } from '../chain/delegation.ts';
 import type { ToolContext } from './context.ts';
 
 const MAX_FUNCTIONS = 60;
@@ -13,6 +14,8 @@ const signature = (f: AbiFunction) => cleanText(`${f.name}(${f.inputs.map((i) =>
 export async function getContractInfo(ctx: ToolContext, address: string, functionName: string | null = null) {
   const addr = address.toLowerCase();
   const code = await ctx.rpc<string>('eth_getCode', [addr, 'latest']);
+  const delegate = code ? delegationTarget(code) : null;
+  if (delegate) return { address: addr, label: labelFor(ctx.chain, addr), is_contract: false, delegated_to: { address: delegate, label: labelFor(ctx.chain, delegate) }, note: 'A wallet (EOA) whose code is delegated to another contract (EIP-7702) at the latest block. Look up the delegate to see what it runs.' };
   if (!code || code === '0x') return { address: addr, label: labelFor(ctx.chain, addr), is_contract: false, note: 'No code at latest block: a wallet, or a contract that self-destructed.' };
 
   const proxy = await readProxy(ctx.rpc, addr, code);

@@ -7,7 +7,7 @@ export const MOVEMENT_SCHEMA = z.strictObject({
   label: z.string().nullable(),
   role: z.string().nullable().describe('Who this is in plain words for a non-expert, e.g. "attacker\'s contract", "Euler Finance (the victim)", "flash-loan lender"; null if unclear'),
   asset: z.string(),
-  token_address: z.string().nullable().describe('Token contract address, null for native ETH'),
+  token_address: z.string().nullable().describe('Token contract address, null for the chain native coin (ETH, BNB, POL)'),
   amount: z.string().describe('Signed, already scaled, copied from get_balance_changes'),
   usd: z.number().nullable(),
 });

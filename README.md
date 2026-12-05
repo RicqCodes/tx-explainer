@@ -1,8 +1,8 @@
 # Tx Explainer
 
-Give it an Ethereum transaction hash. An agent investigates it with read-only tools and explains in plain English what happened: who gained, who lost, and how much. Every amount in its answer is checked against the tool outputs before it is shown.
+Give it a transaction hash from Ethereum, BNB Chain, Base, Arbitrum, Optimism or Polygon. An agent investigates it with read-only tools and explains in plain English what happened: who gained, who lost, and how much. Every amount in its answer is checked against the tool outputs before it is shown.
 
-The web page replays recorded agent runs step by step: the tool it called, why, what came back, then the answer. Fourteen real transactions, from a plain ETH transfer to the Euler, Nomad, Curve, Beanstalk and Bybit incidents.
+The web page replays recorded agent runs step by step: the tool it called, why, what came back, then the answer. 25 real transactions, from a plain ETH transfer to the Euler, Bybit and October 2026 Binance hacks, with one hack on each of the other chains.
 
 Live: https://tx-explainer-alpha.vercel.app
 
@@ -26,10 +26,11 @@ Read-only: no private keys, no signing, no sending. Tools read public RPC, Sourc
 
 ## Results
 
-Eval of 14 transactions (`eval/cases.ts`), each with facts that must appear and claims that must not:
+Eval of 25 transactions across six chains (`eval/cases.ts`), each with facts that must appear and claims that must not:
 
-- Hard facts (category, key amounts within 1%, key addresses): 14/14. The full run cost $1.28.
-- Narrative, graded by a second model against a rubric: 14/14, $0.26.
+- Hard facts (category, key amounts within 1%, key addresses): 24/25. Truebit misses the word "overflow": its victim code is unverified, and the answer says the exact bug is unknown.
+- Narrative, graded by a second model against a rubric: 14/14 on the original set.
+- Runs cost $0.03 to $0.23 each.
 
 With prompt caching a simple swap costs about $0.06 and a revert about $0.03.
 
@@ -64,7 +65,7 @@ node src/cli.ts <tx-hash>                 # full agent; needs ANTHROPIC_API_KEY 
 
 ## Limits
 
-- Ethereum mainnet only.
+- Free public RPC endpoints rate-limit. BNB Chain and Arbitrum have no free traces for older transactions, so native coins moved inside contract calls are flagged, not counted. That is why the 2022 BNB Bridge hack is not included.
 - The page shows recorded runs only. Live mode would need a keyed trace RPC (the public one rate-limits), per-IP limits and a daily spend cap.
 - Balance changes cover ETH and ERC-20. Rebasing and fee-on-transfer tokens are flagged, not modelled.
 - No storage-diff tool. Changes that move no funds, like Bybit's implementation swap, are found from the call trace and contract info only.

@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Report } from '../../src/agent/report.ts';
+import { CHAINS, explorerTxUrl, type ChainName } from '../../src/chain/config.ts';
+import { ChainTag } from './ChainTag.tsx';
 import type { Timeline } from '../lib/replay.ts';
 import { isMoneyKnown, segmentsFor, stageAt, toMs, toX } from '../lib/stage.ts';
 import { recordedOn, shortHex } from '../lib/format.ts';
@@ -15,6 +17,7 @@ import { useReplayClock } from './useReplayClock.ts';
 
 type Props = {
   title: string;
+  chain: ChainName;
   hash: string;
   model: string;
   recordedAt: string;
@@ -48,7 +51,7 @@ function isTyping(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'BUTTON', 'SELECT', 'A'].includes(target.tagName) || target.getAttribute('role') === 'slider');
 }
 
-export function Player({ title, hash, model, recordedAt, costUsd, report, timeline, evidenceId }: Props) {
+export function Player({ title, chain, hash, model, recordedAt, costUsd, report, timeline, evidenceId }: Props) {
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
   const clock = useReplayClock(timeline.duration_ms, { autoplay: true, speed });
   const segments = useMemo(() => segmentsFor(timeline.steps, timeline.duration_ms), [timeline]);
@@ -74,12 +77,12 @@ export function Player({ title, hash, model, recordedAt, costUsd, report, timeli
       <header className="replay-head">
         <div className="rh-text">
           <a className="back" href="/#examples">← All examples</a>
-          <CategoryTag category={report.category} />
+          <p className="tags"><CategoryTag category={report.category} /><ChainTag chain={chain} /></p>
           <h1>{title}</h1>
           <p className="txid">
             <code title={hash}>{shortHex(hash, 10, 8)}</code>
             <CopyHash hash={hash} />
-            <a href={`https://etherscan.io/tx/${hash}`} rel="noopener noreferrer" target="_blank">Etherscan ↗</a>
+            <a href={explorerTxUrl(chain, hash)} rel="noopener noreferrer" target="_blank">{CHAINS[chain].explorerName} ↗</a>
           </p>
         </div>
         <MoneyMeter report={report} isKnown={known} />
