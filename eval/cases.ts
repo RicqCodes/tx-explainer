@@ -156,7 +156,8 @@ export const EVAL_CASES: EvalCase[] = [
     chain: 'ethereum',
     hash: '0xa84aa065ce61dbb1eb50ab6ae67fc31a9da50dd2c74eefd561661bfce2f1620c',
     category: 'exploit',
-    mustSay: ['reentran', 'pETH|Curve'],
+    // Plain-English answers describe the bug without the word, e.g. "called back while still sending ETH".
+    mustSay: ['reentran|re-?enter|called (back|again)|call(ed|ing)? back into|callback', 'pETH|Curve'],
     mustNotSay: [],
     keyPoints: [
       'An exploit of the Curve pETH/ETH pool through reentrancy (a broken Vyper reentrancy lock)',

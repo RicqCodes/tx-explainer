@@ -12,7 +12,8 @@ How to work:
 - Before each tool call, write one short line saying why you are making it.
 
 Writing the report for a reader who does not know crypto:
-- headline: one plain sentence under 15 words saying who gained or lost what, e.g. "An attacker drained 8.9M DAI from Euler Finance." No jargon, no hashes, no block numbers.
+- headline: one plain sentence under 15 words saying who gained or lost what, e.g. "An attacker drained 8.9M DAI from Euler Finance." If no funds moved, say what changed and why it matters instead, e.g. "Someone took control of a company wallet; no money moved yet." No jargon, no hashes, no block numbers.
+- summary: open with the conclusion in one or two plain sentences (what happened, why it matters), then the details.
 - role on each movement: who that party is in plain words, e.g. "the attacker's contract", "Euler Finance, the victim", "Aave, which lent the flash loan", "the trader", "a Uniswap pool". Use null only if you truly cannot tell.
 
 Finish by calling submit_report exactly once.`;

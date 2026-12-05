@@ -1,0 +1,195 @@
+{
+ "case": "nomad",
+ "chain": "ethereum",
+ "hash": "0xa5fe9d044e4f3e5aa5bc4c0709333cd2190cba0f4e7f16bcf73f49f83e4a5460",
+ "model": "claude-opus-5-5 (effort medium)",
+ "recorded_at": "2026-12-05T16:15:54.214Z",
+ "duration_ms": 28072,
+ "outcome": "report",
+ "detail": "ok",
+ "report": {
+  "headline": "An attacker took 100 WBTC (about $2.3M) from the Nomad bridge.",
+  "summary": "A wallet made Nomad's message contract (the \"Replica\") pay out 100 WBTC, worth about $2.3M, from the Nomad token bridge. The message was processed directly, with no separate proof step seen, and the money went to the wallet that sent it. This matches the first theft in the August 1, 2022 Nomad bridge hack, when a faulty update made the bridge accept unproven messages. Copycats then reused this method and took about $190M in total. In this tx, wallet 0xa8c8…cd9d called process(bytes) on the Nomad Replica. The Replica sent the message on to the Nomad ERC20 Bridge, which released 100 WBTC to that same wallet. Gas cost about $5.",
+  "category": "exploit",
+  "movements": [
+   {
+    "address": "0x88a69b4e698a4b090df6cf5bd7b2d47325ad30a3",
+    "label": "Nomad ERC20 Bridge",
+    "role": "Nomad bridge, the victim",
+    "asset": "WBTC",
+    "token_address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "amount": "-100",
+    "usd": -2302049.48
+   },
+   {
+    "address": "0xa8c83b1b30291a3a1a118058b5445cc83041cd9d",
+    "label": null,
+    "role": "the attacker's wallet (sent the message and received the funds)",
+    "asset": "WBTC",
+    "token_address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "amount": "100",
+    "usd": 2302049.48
+   },
+   {
+    "address": "0xa8c83b1b30291a3a1a118058b5445cc83041cd9d",
+    "label": "gas fee payer",
+    "role": "the attacker's wallet (gas fee)",
+    "asset": "ETH",
+    "token_address": null,
+    "amount": "-0.00328419375549596",
+    "usd": -5.34
+   }
+  ],
+  "suspicious": [
+   "The wallet that called process() is the same wallet that received the 100 WBTC payout.",
+   "The message was processed directly with no separate proof step seen. This fits the known Nomad Replica bug, where unproven messages were treated as valid.",
+   "The timing (2022-08-01 21:32 UTC, block 15259101) matches the start of the Nomad bridge hack (about $190M taken in total)."
+  ],
+  "confidence": "High that funds left the bridge without proper backing: the balance changes and the WBTC Transfer log are clear. The method name process(bytes) and the bridge's Receive/Process events were guessed from 4-byte signatures, and the bridge events were not decoded. I did not open the call trace or the Replica source, so I did not confirm the message was never proven. That part, and the link to the wider Nomad hack, rests on the method, the timing and public knowledge of the incident."
+ },
+ "text": "",
+ "usage": {
+  "inputTokens": 8,
+  "outputTokens": 2366,
+  "cacheReadTokens": 6862,
+  "cacheWriteTokens": 4892
+ },
+ "cost_usd": 0.0731844,
+ "grade": {
+  "passed": true,
+  "checks": [
+   {
+    "name": "category",
+    "ok": true,
+    "detail": "exploit vs exploit"
+   },
+   {
+    "name": "must say /Nomad/i",
+    "ok": true
+   },
+   {
+    "name": "must say /WBTC/i",
+    "ok": true
+   },
+   {
+    "name": "must say /process|message|root|proof|Replica/i",
+    "ok": true
+   },
+   {
+    "name": "movement 0x88a69b4e -100",
+    "ok": true
+   },
+   {
+    "name": "movement 0xa8c83b1b 100",
+    "ok": true
+   }
+  ]
+ },
+ "events": [
+  {
+   "type": "usage",
+   "usage": {
+    "inputTokens": 4,
+    "outputTokens": 137,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 3159
+   },
+   "at_ms": 2799
+  },
+  {
+   "type": "note",
+   "text": "Starting with the transaction overview.",
+   "at_ms": 2799
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_019AfRxyR3pobjxGXQrqoXyU",
+   "name": "get_transaction",
+   "input": {
+    "chain": "ethereum",
+    "hash": "0xa5fe9d044e4f3e5aa5bc4c0709333cd2190cba0f4e7f16bcf73f49f83e4a5460"
+   },
+   "at_ms": 2799
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_019AfRxyR3pobjxGXQrqoXyU",
+   "name": "get_transaction",
+   "summary": "success, process, 3 logs",
+   "isError": false,
+   "output": "{\"hash\":\"0xa5fe9d044e4f3e5aa5bc4c0709333cd2190cba0f4e7f16bcf73f49f83e4a5460\",\"chain\":\"ethereum\",\"status\":\"success\",\"block\":15259101,\"timestamp\":\"2022-08-01T21:32:31.000Z\",\"block_fee_recipient\":\"0xb7e390864a90b7b923c9f9310c6f98aafe43f707\",\"from\":{\"address\":\"0xa8c83b1b30291a3a1a118058b5445cc83041cd9d\",\"label\":null},\"to\":{\"address\":\"0x5d94309e5a0090b165fa4181519701637b6daeba\",\"label\":\"Nomad Replica\",\"contract_name\":\"UpgradeBeaconProxy\",\"verified\":true,\"created_by_this_tx\":false},\"value_eth\":\"0\",\"gas_used\":\"170294\",\"gas_fee_eth\":\"0.00328419375549596\",\"method\":{\"name\":\"process\",\"signature\":\"process(bytes)\",\"source\":\"4byte_guess\",\"args\":{\"arg0\":\"0x6265616d000000000000000000000000d3dfd3ede74e0dcebc1aa685e1513328… (209 bytes)\"}},\"revert\":null,\"log_count\":3}",
+   "at_ms": 4484
+  },
+  {
+   "type": "usage",
+   "usage": {
+    "inputTokens": 2,
+    "outputTokens": 376,
+    "cacheReadTokens": 3159,
+    "cacheWriteTokens": 544
+   },
+   "at_ms": 8406
+  },
+  {
+   "type": "note",
+   "text": "This is a call to the Nomad bridge on the day of its known hack; checking net balance changes.",
+   "at_ms": 8406
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_016HiL2WkzHCNVv9kGdzfb8C",
+   "name": "get_balance_changes",
+   "input": {
+    "chain": "ethereum",
+    "hash": "0xa5fe9d044e4f3e5aa5bc4c0709333cd2190cba0f4e7f16bcf73f49f83e4a5460"
+   },
+   "at_ms": 8406
+  },
+  {
+   "type": "tool_call",
+   "id": "toolu_01Xoh41E8EJjEjjV1nZaSHNR",
+   "name": "get_decoded_logs",
+   "input": {
+    "chain": "ethereum",
+    "hash": "0xa5fe9d044e4f3e5aa5bc4c0709333cd2190cba0f4e7f16bcf73f49f83e4a5460",
+    "address": null,
+    "event": null,
+    "cursor": null
+   },
+   "at_ms": 8406
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_016HiL2WkzHCNVv9kGdzfb8C",
+   "name": "get_balance_changes",
+   "summary": "2 balance changes in 1 assets, 0 flags",
+   "isError": false,
+   "output": "{\"rows\":[{\"address\":\"0x88a69b4e698a4b090df6cf5bd7b2d47325ad30a3\",\"label\":\"Nomad ERC20 Bridge\",\"asset\":\"WBTC\",\"token_address\":\"0x2260fac5e5542a773aa44fbcfedf7c193bc2c599\",\"amount\":\"-100\",\"usd\":-2302049.48},{\"address\":\"0xa8c83b1b30291a3a1a118058b5445cc83041cd9d\",\"label\":null,\"asset\":\"WBTC\",\"token_address\":\"0x2260fac5e5542a773aa44fbcfedf7c193bc2c599\",\"amount\":\"100\",\"usd\":2302049.48}],\"gas_fee\":{\"payer\":\"0xa8c83b1b30291a3a1a118058b5445cc83041cd9d\",\"eth\":\"0.00328419375549596\",\"usd\":5.34},\"priced_at\":\"2022-08-01T21:32:31.000Z\",\"flags\":[]}",
+   "at_ms": 9555
+  },
+  {
+   "type": "tool_result",
+   "id": "toolu_01Xoh41E8EJjEjjV1nZaSHNR",
+   "name": "get_decoded_logs",
+   "summary": "3 logs: Transfer x1, Receive x1, Process x1",
+   "isError": false,
+   "output": "{\"total\":3,\"total_in_tx\":3,\"logs\":[{\"index\":220,\"address\":\"0x2260fac5e5542a773aa44fbcfedf7c193bc2c599\",\"label\":\"WBTC\",\"event\":\"Transfer\",\"signature\":\"Transfer(address,address,uint256)\",\"source\":\"verified_abi\",\"args\":{\"from\":\"0x88a69b4e698a4b090df6cf5bd7b2d47325ad30a3\",\"to\":\"0xa8c83b1b30291a3a1a118058b5445cc83041cd9d\",\"value\":{\"amount\":\"100\",\"symbol\":\"WBTC\",\"token_address\":\"0x2260fac5e5542a773aa44fbcfedf7c193bc2c599\"}}},{\"index\":221,\"address\":\"0x88a69b4e698a4b090df6cf5bd7b2d47325ad30a3\",\"label\":\"Nomad ERC20 Bridge\",\"event\":\"Receive\",\"signature\":\"Receive(uint64,address,address,address,uint256)\",\"source\":\"4byte_guess\",\"args\":null},{\"index\":222,\"address\":\"0x5d94309e5a0090b165fa4181519701637b6daeba\",\"label\":\"Nomad Replica\",\"event\":\"Process\",\"signature\":\"Process(bytes32,bool,bytes)\",\"source\":\"4byte_guess\",\"args\":null}],\"next_cursor\":null}",
+   "at_ms": 9722
+  },
+  {
+   "type": "usage",
+   "usage": {
+    "inputTokens": 2,
+    "outputTokens": 1853,
+    "cacheReadTokens": 3703,
+    "cacheWriteTokens": 1189
+   },
+   "at_ms": 28072
+  },
+  {
+   "type": "note",
+   "text": "Claude writes: This looks like the first theft in the August 2022 Nomad bridge hack: wallet 0xa8c8…cd9d took 100 WBTC (about $2.30M) after sending a process command straight to the Replica contract. I haven't opened the call trace or the Replica's code, so the missing proof step and the link to the wider hack are inferred rather than confirmed.",
+   "at_ms": 28072
+  }
+ ]
+}
