@@ -4,6 +4,8 @@ Give it an Ethereum transaction hash. An agent investigates it with read-only to
 
 The web page replays recorded agent runs step by step: the tool it called, why, what came back, then the answer. Fourteen real transactions, from a plain ETH transfer to the Euler, Nomad, Curve, Beanstalk and Bybit incidents.
 
+Live: https://tx-explainer-alpha.vercel.app
+
 Read-only: no private keys, no signing, no sending. Tools read public RPC, Sourcify, 4byte and DefiLlama.
 
 ## How it works
