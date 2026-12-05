@@ -46,8 +46,15 @@ async function main() {
 
   if (toolsOnly) {
     for (const t of TOOLS) {
-      const out = await t.run(ctx, { chain, hash, address: null, event: null, cursor: null });
-      console.log(`\n## ${t.name}: ${t.summarize(out)}\n${JSON.stringify(out, null, 1)}`);
+      // Every optional tool input, set to null (its default).
+      const input = { chain, hash, address: null, event: null, cursor: null, max_depth: null, focus_address: null, include_static: null };
+      try {
+        const out = await t.run(ctx, input);
+        console.log(`\n## ${t.name}: ${t.summarize(out)}\n${JSON.stringify(out, null, 1)}`);
+      } catch (err) {
+        // Tools that need an address or selector have nothing to run on here.
+        console.log(`\n## ${t.name}: skipped (${(err as Error).message})`);
+      }
     }
     return;
   }

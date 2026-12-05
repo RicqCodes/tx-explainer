@@ -109,6 +109,8 @@ Starting set (hashes checked on-chain; identities from public post-mortems, writ
 - `0xcd314668aaa9bbfebaf1a0bd2b6553d01dd58899c508d4729fa7311dc5d33ad7`: Beanstalk governance attack, Apr 2022 (contract creation tx).
 - `0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882`: Bybit, Feb 2025. A Safe tx that swaps the wallet implementation; no funds move in this tx.
 - Added 2026-12-04 (found by scanning recent blocks): plain ETH transfer `0x9c4952511a013c9c2d47f1f1e1b7f450dde4b0c10a79be0cab64b4a142094a92`, Uniswap V2 multi-hop CREAM to WETH to USDT `0xe6937b18df057b2f68aa4d153408a47f82515109db972a03e154a105a1482dcf`, Seaport NFT purchase `0xf302881b0b83a590cf8bfee8c3e2940a6a59ef3faf3cc1a9afec3669b9710c01`.
+- Added 2026-12-05 (recent hacks, from post-mortems by rekt.news, BlockSec and others): UwU Lend oracle manipulation, Jun 2024 `0x242a0fb4fde9de0dc2fd42e8db743cbc197ffa2bf6a036ba0bba303df296408b`; Penpie reentrancy, Sep 2024 `0x56e09abb35ff12271fdb38ff8a23e4d4a7396844426a94c4d3af2e8b7a0a2813`; Resupply exchange rate rounded to zero, Jun 2025 `0xffbbd492e0605a8bb6d490c3cd879e87ff60862b0684160d08fd5711e7a872d3`; Truebit integer overflow, Jan 2026 `0xcd4755645595094a8ab984d0db7e3b4aabde72a5c87c4f176a030629c47fb014`.
+- Bybit drain, Feb 2025 `0xb61413c495fdad6114a7aa863a00b2e3c28945979a10885b12b30316ea9f072c`: `sweepETH` through the planted implementation, 401,347 ETH out of the cold wallet.
 - Still to add: 2 Berachain txs, once Berachain support lands (open question 1).
 - Answer keys live in `eval/cases.ts`.
 

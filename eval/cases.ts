@@ -202,6 +202,100 @@ export const EVAL_CASES: EvalCase[] = [
     movements: [],
   },
   {
+    // Bybit, Feb 2025: three minutes after the takeover tx above, the same EOA drained the ETH through the planted code.
+    name: 'bybit-drain',
+    chain: 'ethereum',
+    hash: '0xb61413c495fdad6114a7aa863a00b2e3c28945979a10885b12b30316ea9f072c',
+    category: 'exploit',
+    mustSay: ['Bybit', 'sweep', '401,?346|401k|401 thousand|401,000'],
+    mustNotSay: ['harmless', 'routine', 'nothing (suspicious|unusual)'],
+    keyPoints: [
+      "An outside address, not Bybit's signers, called sweepETH on Bybit's cold wallet Safe",
+      'The wallet delegatecalled the attacker contract that an earlier transaction had installed as its implementation',
+      'About 401,347 ETH (about $1.1B) left the cold wallet for an attacker address',
+      'The main ETH drain of the February 2025 Bybit hack',
+    ],
+    movements: [
+      { address: '0x1db92e2eebc8e0c075a02bea49a2935bcd2dfcf4', token_address: null, amount: '-401346.768858404671846374', tolerancePct: 1 },
+      { address: '0x47666fab8bd0ac7003bce3f5c3585383f09486e2', token_address: null, amount: '401346.768858404671846374', tolerancePct: 1 },
+    ],
+  },
+  {
+    // UwU Lend, Jun 2024: oracle read spot prices from Curve pools; the first of three attack txs (~$19.4M total).
+    name: 'uwu-lend',
+    chain: 'ethereum',
+    hash: '0x242a0fb4fde9de0dc2fd42e8db743cbc197ffa2bf6a036ba0bba303df296408b',
+    category: 'exploit',
+    mustSay: ['UwU', 'sUSDe|USDe', 'oracle|manipulat'],
+    mustNotSay: [],
+    keyPoints: [
+      "A price-oracle attack on UwU Lend: flash-loaned funds moved the sUSDe price on the Curve pools UwU's oracle read",
+      'At the wrong price the attack contract borrowed DAI, USDT, WETH and WBTC from UwU Lend that it never repaid',
+      'The attacker EOA kept about 1,947 ETH; the attack contract was created in this same transaction',
+      'One of three attack transactions on 10 June 2024',
+    ],
+    movements: [
+      { address: '0x841ddf093f5188989fa1524e7b893de64b421f47', token_address: null, amount: '1946.890359917336418913', tolerancePct: 1 },
+      { address: '0xb95bd0793bcc5524af358ffaae3e38c3903c7626', token_address: DAI, amount: '-3520271.928241005850941584', tolerancePct: 1 },
+    ],
+  },
+  {
+    // Penpie, Sep 2024: a fake Pendle market reentered batchHarvestMarketRewards; the largest Ethereum tx (~$16M of ~$27M).
+    name: 'penpie',
+    chain: 'ethereum',
+    hash: '0x56e09abb35ff12271fdb38ff8a23e4d4a7396844426a94c4d3af2e8b7a0a2813',
+    category: 'exploit',
+    mustSay: ['reentran', 'Penpie|Pendle', 'flash.?loan'],
+    mustNotSay: [],
+    keyPoints: [
+      "A reentrancy attack on Penpie: the attacker's own fake Pendle market called back into batchHarvestMarketRewards during the harvest",
+      "Flash-loaned tokens deposited mid-harvest were counted as rewards, so the attacker claimed Penpie's staked Pendle LP tokens",
+      'The attack contract redeemed them and ended with about 2,723 wstETH, 2.52M sUSDe, 1,373 agETH and 894 rswETH',
+    ],
+    movements: [
+      { address: '0x4af4c234b8cb6e060797e87afb724cfb1d320bb7', token_address: '0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0', amount: '2722.896986125761481022', tolerancePct: 1 },
+      { address: '0x4af4c234b8cb6e060797e87afb724cfb1d320bb7', token_address: '0x9d39a5de30e57443bff2a8307a4256c8797a3497', amount: '2522685.569779116882495579', tolerancePct: 1 },
+      { address: '0x6e799758cee75dae3d84e09d40dc416ecf713652', token_address: '0xc374f7ec85f8c7de3207a10bb1978ba104bda3b2', amount: '-1751.057261156763848727', tolerancePct: 1 },
+    ],
+  },
+  {
+    // Resupply, Jun 2025: a donation made a brand-new market's exchange rate round to zero, skipping the solvency check.
+    name: 'resupply',
+    chain: 'ethereum',
+    hash: '0xffbbd492e0605a8bb6d490c3cd879e87ff60862b0684160d08fd5711e7a872d3',
+    category: 'exploit',
+    mustSay: ['Resupply|reUSD', 'donat|exchange rate|round', '10,?000,?000|10M|10 million'],
+    mustNotSay: [],
+    keyPoints: [
+      "An attack on Resupply's new crvUSD/wstUSR market, funded by a USDC flash loan",
+      "The attacker donated crvUSD to inflate the vault's share price, so the market's exchange rate rounded down to zero and the solvency check passed",
+      'With one wei of collateral it borrowed 10M freshly minted reUSD',
+      'It sold the reUSD through Curve into USDC and ETH; the attacker addresses kept about 3.6M USDC and 2,411 ETH',
+    ],
+    movements: [
+      { address: '0x6d9f6e900ac2ce6770fd9f04f98b7b0fc355e2ea', token_address: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48', amount: '3616156.705369', tolerancePct: 1 },
+      { address: '0x886f786618623fffb2be59830a47661ae6492e16', token_address: null, amount: '1607.700021898685802647', tolerancePct: 1 },
+    ],
+  },
+  {
+    // Truebit, Jan 2026: an unchecked overflow in getPurchasePrice (Solidity 0.6) priced new TRU at zero.
+    name: 'truebit',
+    chain: 'ethereum',
+    hash: '0xcd4755645595094a8ab984d0db7e3b4aabde72a5c87c4f176a030629c47fb014',
+    category: 'exploit',
+    mustSay: ['overflow', 'Truebit|TRU', '8,?535'],
+    mustNotSay: [],
+    keyPoints: [
+      "An integer overflow in Truebit's purchase contract (no overflow checks in Solidity 0.6) made the price of newly minted TRU zero",
+      'Over several rounds the attack contract bought TRU for nothing and sold it back to the contract for ETH',
+      "Truebit's contract lost about 8,535 ETH to the attacker",
+    ],
+    movements: [
+      { address: '0x6c8ec8f14be7c01672d31cfa5f2cefeab2562b50', token_address: null, amount: '8535.353576519732789359', tolerancePct: 1 },
+      { address: '0x764c64b2a09b09acb100b80d8c505aa6a0302ef2', token_address: null, amount: '-8535.453576519732789359', tolerancePct: 1 },
+    ],
+  },
+  {
     name: 'plain-transfer',
     chain: 'ethereum',
     hash: '0x9c4952511a013c9c2d47f1f1e1b7f450dde4b0c10a79be0cab64b4a142094a92',
