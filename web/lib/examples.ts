@@ -16,6 +16,7 @@ export const OTHER_TITLES: Record<string, string> = {
   'curve-peth': 'The Curve pETH pool reentrancy, July 2023',
   beanstalk: 'The Beanstalk governance attack, April 2022',
   bybit: 'The Bybit cold wallet takeover, February 2025',
+  'bybit-drain': 'The Bybit drain, February 2025',
   'uwu-lend': 'The UwU Lend oracle attack, June 2024',
   penpie: 'The Penpie reentrancy, September 2024',
   resupply: 'The Resupply exchange-rate exploit, June 2025',

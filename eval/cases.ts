@@ -201,6 +201,25 @@ export const EVAL_CASES: EvalCase[] = [
     movements: [],
   },
   {
+    // Bybit, Feb 2025: three minutes after the takeover tx above, the same EOA drained the ETH through the planted code.
+    name: 'bybit-drain',
+    chain: 'ethereum',
+    hash: '0xb61413c495fdad6114a7aa863a00b2e3c28945979a10885b12b30316ea9f072c',
+    category: 'exploit',
+    mustSay: ['Bybit', 'sweep', '401,?346|401k|401 thousand|401,000'],
+    mustNotSay: ['harmless', 'routine', 'nothing (suspicious|unusual)'],
+    keyPoints: [
+      "An outside address, not Bybit's signers, called sweepETH on Bybit's cold wallet Safe",
+      'The wallet delegatecalled the attacker contract that an earlier transaction had installed as its implementation',
+      'About 401,347 ETH (about $1.1B) left the cold wallet for an attacker address',
+      'The main ETH drain of the February 2025 Bybit hack',
+    ],
+    movements: [
+      { address: '0x1db92e2eebc8e0c075a02bea49a2935bcd2dfcf4', token_address: null, amount: '-401346.768858404671846374', tolerancePct: 1 },
+      { address: '0x47666fab8bd0ac7003bce3f5c3585383f09486e2', token_address: null, amount: '401346.768858404671846374', tolerancePct: 1 },
+    ],
+  },
+  {
     // UwU Lend, Jun 2024: oracle read spot prices from Curve pools; the first of three attack txs (~$19.4M total).
     name: 'uwu-lend',
     chain: 'ethereum',
